@@ -1,3 +1,4 @@
+import { weeklyGuides20261202 } from "./weekly-guides-20261202";
 import { weeklyGuides20261118 } from "./weekly-guides-20261118";
 import { commercialGuides20261114 } from "./commercial-guides-20261114";
 import { weeklyGuides20261104 } from "./weekly-guides-20261104";
@@ -40,6 +41,7 @@ const sources = {
 };
 
 export const articleGuides: ArticleGuide[] = [
+  ...weeklyGuides20261202,
   ...commercialGuides20261114,
   ...revisedGuides20261113,
   ...weeklyGuides20261104,
