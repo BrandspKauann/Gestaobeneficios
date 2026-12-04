@@ -166,7 +166,7 @@ test("renders the transferred payroll page with destination branding and SEO", a
   assert.match(html, /BreadcrumbList/);
   assert.match(html, /FAQPage/);
   assert.match(html, /images\/pagamento-folha-rh\.webp/);
-  assert.match(html, /formspree.io\/f\/xeaodraa/);
+  assert.match(html, /gestao-sites-two\.vercel\.app\/api\/leads\/forms\/gestao-beneficios/);
   assert.match(html, /name="solution_kind" value="Pagamento de folha"/);
   assert.match(html, /\/diagnostico-folha/);
   assert.doesNotMatch(html, /somapay|mbdppnkr|GTM-T636X4P7|G-G9HSX541BN/i);
@@ -218,20 +218,22 @@ test("installs Vercel Web Analytics in the global layout", async () => {
   assert.match(packageJson, /"@vercel\/analytics"/);
 });
 
-test("connects every lead form to the current Formspree endpoint", async () => {
+test("connects every lead form to the private Hub", async () => {
   const [endpoint, diagnostic, folha, folhaApi] = await Promise.all([
-    readFile(new URL("../app/lib/formspree.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/lib/lead-submission.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/components/DiagnosticTool.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/FolhaDiagnostic.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/api/diagnostico-folha/route.ts", import.meta.url), "utf8"),
   ]);
   const source = [endpoint, diagnostic, folha, folhaApi].join("\n");
 
-  assert.match(endpoint, /https:\/\/formspree\.io\/f\/xeaodraa/);
-  assert.match(diagnostic, /action=\{formspreeEndpoint\} method="POST"/);
-  assert.match(folha, /action=\{formspreeEndpoint\} method="POST"/);
+  assert.match(endpoint, /https:\/\/gestao-sites-two\.vercel\.app\/api\/leads\/forms\/gestao-beneficios/);
+  assert.match(diagnostic, /action=\{leadFormAction\("diagnostico_beneficios"\)\} method="POST"/);
+  assert.match(folha, /action="\/api\/diagnostico-folha" method="POST"/);
   assert.match(folha, /fetch\("\/api\/diagnostico-folha"/);
   assert.match(folha, /name=\{field\.id\}/);
-  assert.match(folhaApi, /fetch\(formspreeEndpoint/);
-  assert.doesNotMatch(source, /mbdppnkr|FOLHA_FORMSPREE_ENDPOINT/);
+  assert.match(folhaApi, /fetch\(hubIntake/);
+  assert.match(folhaApi, /receiptStatus: true/);
+  assert.match(folhaApi, /\.\.\.submission\.answers/);
+  assert.doesNotMatch(source, /formspree\.io|mbdppnkr|FOLHA_FORMSPREE_ENDPOINT/);
 });

@@ -2,8 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { FaArrowRight, FaCheck } from 'react-icons/fa6';
-import { formspreeEndpoint } from '../lib/formspree';
-import { prepareLeadAttempt, submitLeadForm, type LeadAttempt } from '../lib/lead-submission';
+import { leadAttribution, leadFormAction, prepareLeadAttempt, submitLeadForm, type LeadAttempt } from '../lib/lead-submission';
 import { maskCnpj, validCnpj, validCorporateEmail, validPhone } from '../lib/payroll-contact';
 
 const roles = ['RH', 'Financeiro', 'Diretoria ou sócio', 'Outro'];
@@ -43,7 +42,7 @@ export function PayrollContact() {
     setSending(true);
     setError('');
     try {
-      const fields = Object.fromEntries(body);
+      const fields = { ...Object.fromEntries(body), ...leadAttribution() };
       const attempt = prepareLeadAttempt(leadAttempt.current, fields);
       leadAttempt.current = attempt;
       await submitLeadForm('pagamento_folha', attempt.submissionId, fields);
@@ -60,7 +59,7 @@ export function PayrollContact() {
 
   if (done) return <div className="payroll-confirmation" role="status"><FaCheck aria-hidden="true" /><h3>Solicitação recebida.</h3><p>O Ewerton ou alguém do time retorna em até 1 dia útil pelos dados informados.</p><p>O próximo passo é entender a operação e as prioridades da empresa, sem contratação automática.</p><a className="button" href="/diagnostico-folha">Conhecer o diagnóstico de folha <FaArrowRight aria-hidden="true" /></a></div>;
 
-  return <form id="payroll-form" className="payroll-contact-form" action={formspreeEndpoint} method="POST" onSubmit={submit} aria-busy={sending} onFocusCapture={() => {
+  return <form id="payroll-form" className="payroll-contact-form" action={leadFormAction('pagamento_folha')} method="POST" onSubmit={submit} aria-busy={sending} onFocusCapture={() => {
     if (started.current) return;
     started.current = true;
     window.gtag?.('event', 'contact_form_start', { form_id: 'pagamento_folha' });
@@ -78,10 +77,10 @@ export function PayrollContact() {
     </div>
     <label>Contexto da empresa <small>Opcional</small><textarea name="message" rows={4} maxLength={3000} placeholder="Conte o que precisa melhorar. Não envie dados pessoais de colaboradores nem documentos sensíveis." /></label>
     <label className="payroll-consent"><input type="checkbox" name="consent" value="Autorizo o contato sobre pagamento de folha e li a política de privacidade" required /><span>Autorizo o contato da Hirayama sobre minha solicitação e li a <a href="https://www.hirayamacorretora.com.br/politica-de-privacidade/" target="_blank" rel="noreferrer">política de privacidade</a>.</span></label>
-    <input type="hidden" name="solution_kind" value="Pagamento de folha" /><input type="hidden" name="_subject" value="Gestão de Benefícios | Solicitação de análise de pagamento de folha" /><input type="hidden" name="origin_page" value="/pagamento-de-folha" />
+    <input type="hidden" name="solution_kind" value="Pagamento de folha" /><input type="hidden" name="origin_page" value="/pagamento-de-folha" />
     <label className="payroll-honeypot" aria-hidden="true">Não preencha<input name="_gotcha" tabIndex={-1} autoComplete="off" /></label>
     <button className="button" type="submit" disabled={sending}>{sending ? 'Enviando...' : 'Quero avaliar minha folha de pagamento'} <FaArrowRight aria-hidden="true" /></button>
     {error ? <p role="alert" className="payroll-form-error">{error}</p> : <p className="payroll-form-note" role="status">O Ewerton ou alguém do time fala com você em até 1 dia útil.</p>}
-    <noscript><p>O envio abre a confirmação do Formspree. Ative o JavaScript para receber a confirmação aqui no site.</p></noscript>
+    <noscript><p>O envio abre uma página de confirmação.</p></noscript>
   </form>;
 }

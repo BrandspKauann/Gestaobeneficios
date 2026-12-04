@@ -25,9 +25,9 @@ try {
   let failNext = true;
   page.on('pageerror', error => errors.push(error.message));
   await page.route('https://**/*', async route => {
-    if (route.request().url() === 'https://formspree.io/f/xeaodraa' && route.request().method() === 'POST') {
+    if (route.request().url() === 'https://gestao-sites-two.vercel.app/api/leads/forms/gestao-beneficios' && route.request().method() === 'POST') {
       submissions.push(route.request().postData());
-      await route.fulfill({ status: failNext ? 503 : 200, contentType: 'application/json', body: JSON.stringify({ ok: !failNext }) });
+      await route.fulfill({ status: failNext ? 503 : 200, contentType: 'application/json', body: JSON.stringify({ accepted: !failNext }) });
       failNext = false;
     } else await route.abort();
   });
@@ -85,7 +85,7 @@ try {
   const staticPage = await noJs.newPage();
   await staticPage.goto(`${base}/pagamento-de-folha`);
   assert.equal(await staticPage.locator('.payroll-features article:visible').count(), 6);
-  assert.equal(await staticPage.locator('#payroll-form').getAttribute('action'), 'https://formspree.io/f/xeaodraa');
+  assert.equal(await staticPage.locator('#payroll-form').getAttribute('action'), 'https://gestao-sites-two.vercel.app/api/leads/forms/gestao-beneficios?formId=pagamento_folha');
   console.log('Gestão payroll: validations, retry, correct endpoint, attribution, one GA conversion, no PII and no-JS passed. No real leads sent.');
 } finally {
   await browser.close();

@@ -11,7 +11,7 @@ test("reuses the same submission ID only for an unchanged attempt", () => {
 
 test("both forms use the private intake path and require a receipt", async (t) => {
   const requested = [];
-  const endpoint = "https://gestao-sites-two.vercel.app/api/leads/formspree/gestao-beneficios";
+  const endpoint = "https://gestao-sites-two.vercel.app/api/leads/forms/gestao-beneficios";
   t.mock.method(globalThis, "fetch", async (url, request) => {
     assert.equal(url, endpoint);
     requested.push(JSON.parse(request.body));

@@ -2,8 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { FaCheck, FaLock } from "react-icons/fa6";
-import { formspreeEndpoint } from "../lib/formspree";
-import { prepareLeadAttempt, type LeadAttempt } from "../lib/lead-submission";
+import { leadAttribution, prepareLeadAttempt, type LeadAttempt } from "../lib/lead-submission";
 
 type Answers = Record<string, string>;
 
@@ -115,7 +114,7 @@ export function FolhaDiagnostic() {
     try {
       const payload = {
         answers,
-        utm: Object.fromEntries(new URLSearchParams(window.location.search).entries()),
+        utm: leadAttribution(),
         pagePath: window.location.pathname,
       };
       const attempt = prepareLeadAttempt(leadAttempt.current, payload);
@@ -163,7 +162,7 @@ export function FolhaDiagnostic() {
         {currentQuestion.options ? <div className="folha-options">{currentQuestion.options.map((option) => <button type="button" aria-pressed={answers[currentQuestion.id] === option} className={answers[currentQuestion.id] === option ? "selected" : ""} key={option} onClick={() => updateAnswer(currentQuestion.id, option)}><span>{answers[currentQuestion.id] === option ? <FaCheck aria-hidden="true" /> : null}</span>{option}</button>)}</div> : <label className="folha-open-answer"><span>Sua resposta</span><input name={currentQuestion.id} aria-label={currentQuestion.label} value={answers[currentQuestion.id] || ""} onChange={(event) => updateAnswer(currentQuestion.id, event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") next(); }} placeholder={currentQuestion.placeholder} autoComplete="organization" /></label>}
         {error && <p className="folha-error" role="alert">{error}</p>}
         <div className="folha-actions"><button type="button" className="text-button" onClick={back} disabled={step === 0}>Voltar</button><button type="button" className="button folha-form-next" onClick={next}>Continuar</button></div>
-      </div> : <form action={formspreeEndpoint} method="POST" onSubmit={submit} className="folha-contact">
+      </div> : <form action="/api/diagnostico-folha" method="POST" onSubmit={submit} className="folha-contact">
         <p className="folha-step">Contato somente no final</p>
         <h2>Para onde enviamos a devolutiva?</h2>
         <p>Usamos estes dados somente para preparar a análise e responder ao diagnóstico.</p>

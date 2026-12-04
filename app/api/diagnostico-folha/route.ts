@@ -1,6 +1,5 @@
 import { createSign, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { formspreeEndpoint } from "../../lib/formspree";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -84,22 +83,6 @@ async function appendToSheet(submission: Submission) {
   if (!response.ok) throw new Error("Não foi possível gravar a resposta na planilha.");
 }
 
-async function sendToFormspree(submission: Submission) {
-  const response = await fetch(formspreeEndpoint, {
-    method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({
-      _subject: "Novo diagnóstico de folha recebido",
-      tipo_formulario: "Diagnóstico de folha",
-      classificacao_interna: submission.classification,
-      ...submission.attribution,
-      ...submission.answers,
-    }),
-    signal: AbortSignal.timeout(8_000),
-  });
-  if (!response.ok) throw new Error("Não foi possível encaminhar o diagnóstico por e-mail.");
-}
-
 async function registerLead(submission: Submission) {
   const token = process.env.HIRAYAMA_HUB_LEADS_TOKEN;
   if (!token) throw new Error("Receptor do diagnóstico indisponível.");
@@ -114,8 +97,9 @@ async function registerLead(submission: Submission) {
       siteId: "gestao-beneficios",
       formId: "diagnostico_folha",
       submissionId: submission.submissionId,
-      notificationHandled: true,
-      fields: { ...submission.contact, pagina: submission.attribution.page_path },
+      receiptStatus: true,
+      fields: { ...submission.answers, ...submission.contact, ...submission.attribution,
+        classificacao_interna: submission.classification, origem_integracao: "formulario_direto" },
     }),
     redirect: "error",
     signal: AbortSignal.timeout(8_000),
@@ -139,12 +123,14 @@ function validate(payload: unknown): Submission | null {
   if (!candidate.answers || !candidate.utm || typeof candidate.pagePath !== "string") return null;
   if (candidate.submissionId !== undefined &&
       (typeof candidate.submissionId !== "string" || !uuidV4.test(candidate.submissionId))) return null;
+  const answerFields = new Set([...fields.slice(6), "lgpd"]);
   const answers = Object.fromEntries(Object.entries(candidate.answers)
-    .filter(([key, value]) => typeof key === "string" && typeof value === "string")
+    .filter(([key, value]) => answerFields.has(key) && typeof value === "string")
     .map(([key, value]) => [key, String(value).slice(0, 1000)]));
   if (!answers.name || !answers.role || !answers.company || !answers.email || !answers.return_preference || answers.lgpd !== "accepted") return null;
+  const sourceFields = new Set(["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "referrer_domain"]);
   const attribution = Object.fromEntries(Object.entries(candidate.utm)
-    .filter(([key, value]) => typeof key === "string" && typeof value === "string")
+    .filter(([key, value]) => sourceFields.has(key) && typeof value === "string")
     .map(([key, value]) => [key, String(value).slice(0, 300)]));
   return {
     submissionId: typeof candidate.submissionId === "string" ? candidate.submissionId.toLowerCase() : randomUUID(),
@@ -192,12 +178,10 @@ export async function POST(request: NextRequest) {
     if (!submission) return NextResponse.json({ error: "Dados do diagnóstico incompletos." }, { status: 400 });
     const created = await registerLead(submission);
     if (!created) return NextResponse.json({ ok: true, hubSaved: true, repeated: true });
-    const [email, sheet] = await Promise.allSettled([sendToFormspree(submission), appendToSheet(submission)]);
-    const emailSent = email.status === "fulfilled";
+    const [sheet] = await Promise.allSettled([appendToSheet(submission)]);
     const sheetSaved = sheet.status === "fulfilled";
-    if (!emailSent) console.warn("Diagnóstico recebido no painel sem confirmação do Formspree.");
     if (!sheetSaved) console.warn("Diagnóstico recebido no painel sem confirmação da planilha.");
-    return NextResponse.json({ ok: true, hubSaved: true, emailSent, sheetSaved });
+    return NextResponse.json({ ok: true, hubSaved: true, sheetSaved });
   } catch {
     return NextResponse.json({ error: "Não foi possível registrar o diagnóstico." }, { status: 503 });
   }

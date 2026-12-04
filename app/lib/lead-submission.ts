@@ -1,6 +1,25 @@
 export type LeadAttempt = { signature: string; submissionId: string };
 
-const leadEndpoint = "https://gestao-sites-two.vercel.app/api/leads/formspree/gestao-beneficios";
+const leadEndpoint = "https://gestao-sites-two.vercel.app/api/leads/forms/gestao-beneficios";
+type PublicFormId = "diagnostico_beneficios" | "pagamento_folha";
+
+export function leadFormAction(formId: PublicFormId) {
+  return leadEndpoint + "?formId=" + formId;
+}
+
+export function leadAttribution() {
+  const query = new URLSearchParams(window.location.search);
+  const attribution: Record<string, string> = { page_path: window.location.pathname };
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
+    const value = query.get(key)?.trim();
+    if (value) attribution[key] = value.slice(0, 160);
+  }
+  if (document.referrer) {
+    try { attribution.referrer_domain = new URL(document.referrer).hostname; }
+    catch { /* No usable referral information. */ }
+  }
+  return attribution;
+}
 
 export function prepareLeadAttempt(previous: LeadAttempt | null, fields: object): LeadAttempt {
   const signature = JSON.stringify(fields);
@@ -8,7 +27,7 @@ export function prepareLeadAttempt(previous: LeadAttempt | null, fields: object)
   return { signature, submissionId: globalThis.crypto.randomUUID() };
 }
 
-export async function submitLeadForm(formId: "diagnostico_beneficios" | "pagamento_folha", submissionId: string, fields: object) {
+export async function submitLeadForm(formId: PublicFormId, submissionId: string, fields: object) {
   const response = await fetch(leadEndpoint, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },

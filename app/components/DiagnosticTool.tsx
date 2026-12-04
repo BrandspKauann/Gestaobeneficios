@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useRef, useState } from "react";
-import { formspreeEndpoint } from "../lib/formspree";
-import { prepareLeadAttempt, submitLeadForm, type LeadAttempt } from "../lib/lead-submission";
+import { leadAttribution, leadFormAction, prepareLeadAttempt, submitLeadForm, type LeadAttempt } from "../lib/lead-submission";
 
 type Answers = {
   employees: number;
@@ -55,13 +54,8 @@ export function DiagnosticTool() {
     setError("");
     const data = new FormData(event.currentTarget);
     data.set("pagina", window.location.pathname);
-    const params = new URLSearchParams(window.location.search);
-    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
-      const value = params.get(key);
-      if (value) data.set(key, value.slice(0, 300));
-    }
     try {
-      const fields = Object.fromEntries(data);
+      const fields = { ...Object.fromEntries(data), ...leadAttribution() };
       const attempt = prepareLeadAttempt(leadAttempt.current, fields);
       leadAttempt.current = attempt;
       await submitLeadForm("diagnostico_beneficios", attempt.submissionId, fields);
@@ -133,12 +127,11 @@ export function DiagnosticTool() {
         <div className="assumptions"><b>Premissas visíveis</b><p>4,33 semanas/mês · custo-hora de RH de R$ 72 · risco ponderado por fornecedores, nível de integração e frequência de ajustes. Ajuste estas premissas em uma conversa de diagnóstico.</p></div>
         <div className="lead-panel">
           {!sent ? <><div><span>ANÁLISE PERSONALIZADA</span><h3>Quer transformar este resultado em um plano de ação?</h3><p>Receba uma leitura humana do seu cenário, com foco no que pode gerar mais impacto para a empresa.</p></div>
-          <form action={formspreeEndpoint} method="POST" onSubmit={submitLead} aria-busy={sending}>
+          <form action={leadFormAction("diagnostico_beneficios")} method="POST" onSubmit={submitLead} aria-busy={sending}>
             <input name="nome" autoComplete="name" required placeholder="Seu nome" aria-label="Seu nome" />
             <input name="empresa" autoComplete="organization" required placeholder="Empresa" aria-label="Empresa" />
             <input name="email" type="email" autoComplete="email" required placeholder="E-mail corporativo" aria-label="E-mail corporativo" />
             {Object.entries({
-              _subject: "Novo diagnóstico de gestão de benefícios",
               tipo_formulario: "Diagnóstico geral",
               pagina: "/diagnostico",
               colaboradores: answers.employees,
