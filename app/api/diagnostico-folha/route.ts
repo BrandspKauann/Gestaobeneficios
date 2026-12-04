@@ -1,4 +1,4 @@
-import { createSign } from "node:crypto";
+import { createSign, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { formspreeEndpoint } from "../../lib/formspree";
 
@@ -9,11 +9,15 @@ const sheetId = process.env.FOLHA_SHEET_ID ?? "1MlzZOiqIcOCzTg-biUqJt-TYItNz85Hi
 
 type ServiceAccount = { client_email: string; private_key: string };
 type Submission = {
+  submissionId: string;
   answers: Record<string, string>;
   contact: Record<string, string>;
   attribution: Record<string, string>;
   classification: string;
 };
+
+const hubIntake = "https://gestao-sites-two.vercel.app/api/leads/intake";
+const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const fields = [
   "submitted_at", "classification", "utm_source", "utm_medium", "utm_campaign", "page_path",
@@ -52,6 +56,7 @@ async function googleAccessToken(serviceAccount: ServiceAccount) {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }),
+    signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) throw new Error("Não foi possível autenticar a planilha.");
   const body = await response.json() as { access_token?: string };
@@ -73,6 +78,7 @@ async function appendToSheet(submission: Submission) {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ values: [values] }),
+      signal: AbortSignal.timeout(8_000),
     },
   );
   if (!response.ok) throw new Error("Não foi possível gravar a resposta na planilha.");
@@ -89,8 +95,36 @@ async function sendToFormspree(submission: Submission) {
       ...submission.attribution,
       ...submission.answers,
     }),
+    signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) throw new Error("Não foi possível encaminhar o diagnóstico por e-mail.");
+}
+
+async function registerLead(submission: Submission) {
+  const token = process.env.HIRAYAMA_HUB_LEADS_TOKEN;
+  if (!token) throw new Error("Receptor do diagnóstico indisponível.");
+  const response = await fetch(hubIntake, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      siteId: "gestao-beneficios",
+      formId: "diagnostico_folha",
+      submissionId: submission.submissionId,
+      notificationHandled: true,
+      fields: { ...submission.contact, pagina: submission.attribution.page_path },
+    }),
+    redirect: "error",
+    signal: AbortSignal.timeout(8_000),
+  });
+  const receipt = await response.json().catch(() => null);
+  if (!response.ok || receipt?.accepted !== true || typeof receipt?.created !== "boolean") {
+    throw new Error("Não foi possível registrar o diagnóstico.");
+  }
+  return receipt.created as boolean;
 }
 
 function validate(payload: unknown): Submission | null {
@@ -100,8 +134,11 @@ function validate(payload: unknown): Submission | null {
     utm?: Record<string, unknown>;
     pagePath?: unknown;
     classification?: unknown;
+    submissionId?: unknown;
   };
   if (!candidate.answers || !candidate.utm || typeof candidate.pagePath !== "string") return null;
+  if (candidate.submissionId !== undefined &&
+      (typeof candidate.submissionId !== "string" || !uuidV4.test(candidate.submissionId))) return null;
   const answers = Object.fromEntries(Object.entries(candidate.answers)
     .filter(([key, value]) => typeof key === "string" && typeof value === "string")
     .map(([key, value]) => [key, String(value).slice(0, 1000)]));
@@ -110,6 +147,7 @@ function validate(payload: unknown): Submission | null {
     .filter(([key, value]) => typeof key === "string" && typeof value === "string")
     .map(([key, value]) => [key, String(value).slice(0, 300)]));
   return {
+    submissionId: typeof candidate.submissionId === "string" ? candidate.submissionId.toLowerCase() : randomUUID(),
     answers,
     contact: { name: answers.name, role: answers.role, company: answers.company, email: answers.email, whatsapp: answers.whatsapp ?? "" },
     attribution: { ...attribution, page_path: candidate.pagePath.slice(0, 300) },
@@ -152,17 +190,15 @@ export async function POST(request: NextRequest) {
   try {
     const submission = validate(await request.json());
     if (!submission) return NextResponse.json({ error: "Dados do diagnóstico incompletos." }, { status: 400 });
-    await sendToFormspree(submission);
-    let sheetSaved = false;
-    try {
-      await appendToSheet(submission);
-      sheetSaved = true;
-    } catch (sheetError) {
-      console.error("Não foi possível gravar o diagnóstico na planilha.", sheetError);
-    }
-    return NextResponse.json({ ok: true, sheetSaved });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Não foi possível enviar o diagnóstico.";
-    return NextResponse.json({ error: message }, { status: 503 });
+    const created = await registerLead(submission);
+    if (!created) return NextResponse.json({ ok: true, hubSaved: true, repeated: true });
+    const [email, sheet] = await Promise.allSettled([sendToFormspree(submission), appendToSheet(submission)]);
+    const emailSent = email.status === "fulfilled";
+    const sheetSaved = sheet.status === "fulfilled";
+    if (!emailSent) console.warn("Diagnóstico recebido no painel sem confirmação do Formspree.");
+    if (!sheetSaved) console.warn("Diagnóstico recebido no painel sem confirmação da planilha.");
+    return NextResponse.json({ ok: true, hubSaved: true, emailSent, sheetSaved });
+  } catch {
+    return NextResponse.json({ error: "Não foi possível registrar o diagnóstico." }, { status: 503 });
   }
 }

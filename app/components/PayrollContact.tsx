@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { FaArrowRight, FaCheck } from 'react-icons/fa6';
 import { formspreeEndpoint } from '../lib/formspree';
+import { prepareLeadAttempt, submitLeadForm, type LeadAttempt } from '../lib/lead-submission';
 import { maskCnpj, validCnpj, validCorporateEmail, validPhone } from '../lib/payroll-contact';
 
 const roles = ['RH', 'Financeiro', 'Diretoria ou sócio', 'Outro'];
@@ -20,6 +21,7 @@ export function PayrollContact() {
   const [error, setError] = useState('');
   const started = useRef(false);
   const pending = useRef(false);
+  const leadAttempt = useRef<LeadAttempt | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,8 +43,10 @@ export function PayrollContact() {
     setSending(true);
     setError('');
     try {
-      const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
-      if (!response.ok) throw new Error('Submission rejected');
+      const fields = Object.fromEntries(body);
+      const attempt = prepareLeadAttempt(leadAttempt.current, fields);
+      leadAttempt.current = attempt;
+      await submitLeadForm('pagamento_folha', attempt.submissionId, fields);
       window.gtag?.('event', 'generate_lead', { form_id: 'pagamento_folha', solution_kind: 'Pagamento de folha' });
       form.reset();
       setDone(true);

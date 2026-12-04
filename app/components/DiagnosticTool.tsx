@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useRef, useState } from "react";
 import { formspreeEndpoint } from "../lib/formspree";
+import { prepareLeadAttempt, submitLeadForm, type LeadAttempt } from "../lib/lead-submission";
 
 type Answers = {
   employees: number;
@@ -29,6 +30,7 @@ export function DiagnosticTool() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const pending = useRef(false);
+  const leadAttempt = useRef<LeadAttempt | null>(null);
 
   const result = useMemo(() => {
     const processRisk = answers.process === "manual" ? 22 : answers.process === "partial" ? 11 : 3;
@@ -53,12 +55,16 @@ export function DiagnosticTool() {
     setError("");
     const data = new FormData(event.currentTarget);
     data.set("pagina", window.location.pathname);
-    new URLSearchParams(window.location.search).forEach((value, key) => {
-      if (key.startsWith("utm_")) data.set(key, value.slice(0, 300));
-    });
+    const params = new URLSearchParams(window.location.search);
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
+      const value = params.get(key);
+      if (value) data.set(key, value.slice(0, 300));
+    }
     try {
-      const response = await fetch(formspreeEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error("submit");
+      const fields = Object.fromEntries(data);
+      const attempt = prepareLeadAttempt(leadAttempt.current, fields);
+      leadAttempt.current = attempt;
+      await submitLeadForm("diagnostico_beneficios", attempt.submissionId, fields);
       setSent(true);
     } catch {
       setError("Não foi possível confirmar o envio. Seus dados foram mantidos. Tente novamente em instantes.");

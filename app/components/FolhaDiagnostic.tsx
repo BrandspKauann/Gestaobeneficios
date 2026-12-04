@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { FaCheck, FaLock } from "react-icons/fa6";
 import { formspreeEndpoint } from "../lib/formspree";
+import { prepareLeadAttempt, type LeadAttempt } from "../lib/lead-submission";
 
 type Answers = Record<string, string>;
 
@@ -51,6 +52,8 @@ export function FolhaDiagnostic() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const pending = useRef(false);
+  const leadAttempt = useRef<LeadAttempt | null>(null);
 
   const totalSteps = questions.length + 1;
   const currentQuestion = questions[step];
@@ -101,23 +104,29 @@ export function FolhaDiagnostic() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending.current) return;
     if (!answers.name || !answers.role || !answers.company || !answers.email || !answers.return_preference || answers.lgpd !== "accepted") {
       setError("Preencha os dados obrigatórios, escolha como receber o retorno e aceite o tratamento dos dados.");
       return;
     }
+    pending.current = true;
     setSending(true);
     setError("");
     try {
+      const payload = {
+        answers,
+        utm: Object.fromEntries(new URLSearchParams(window.location.search).entries()),
+        pagePath: window.location.pathname,
+      };
+      const attempt = prepareLeadAttempt(leadAttempt.current, payload);
+      leadAttempt.current = attempt;
       const response = await fetch("/api/diagnostico-folha", {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({
-          answers,
-          utm: Object.fromEntries(new URLSearchParams(window.location.search).entries()),
-          pagePath: window.location.pathname,
-        }),
+        body: JSON.stringify({ ...payload, submissionId: attempt.submissionId }),
       });
-      if (!response.ok) throw new Error("request_failed");
+      const receipt = await response.json().catch(() => null);
+      if (!response.ok || receipt?.ok !== true || receipt?.hubSaved !== true) throw new Error("request_failed");
       emitEvent("diagnostico_step_complete", { form_id: "diagnostico_folha", step_id: "contact", step_index: totalSteps });
       emitEvent("diagnostic_complete", { form_id: "diagnostico_folha" });
       emitEvent("generate_lead", { form_id: "diagnostico_folha", form_name: "Diagnóstico de folha" });
@@ -125,6 +134,7 @@ export function FolhaDiagnostic() {
     } catch {
       setError("Não foi possível enviar agora. Tente novamente em alguns instantes ou fale conosco pelo WhatsApp.");
     } finally {
+      pending.current = false;
       setSending(false);
     }
   }
