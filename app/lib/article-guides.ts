@@ -50,6 +50,46 @@ export const articleGuides: ArticleGuide[] = [
   ...weeklyGuides20261118,
   ...weeklyGuides,
   {
+    slug: "beneficios-corporativos-por-onde-comecar",
+    title: "Revisão de benefícios corporativos: guia prático para RH",
+    description: "Compare custos, adesão e problemas de uso. Organize a revisão de benefícios com o financeiro e veja quando vale fazer um diagnóstico.",
+    category: "Estratégia",
+    focus: "custo, utilização e experiência dos colaboradores",
+    checklist: ["Comparar custo e adesão no mesmo período", "Identificar a causa dos problemas de uso", "Definir uma decisão, um responsável e um prazo"],
+    updatedAt: "2026-12-14",
+    sections: [
+      {
+        id: "custo-adesao-operacao",
+        title: "Compare custo, adesão e operação na mesma janela",
+        paragraphs: [
+          "Monte uma linha por benefício com número de pessoas elegíveis, adesões, custo faturado, dúvidas recorrentes e tempo que o RH gasta para resolver exceções. Use o mesmo período para comparar e agrupe por unidade ou turno quando a rotina for diferente.",
+          "Leve os números ao financeiro junto com o contrato e a data de renovação. Assim, a empresa consegue separar o que já está contratado do que pode ajustar na próxima negociação.",
+        ],
+      },
+      {
+        id: "diagnosticar-o-problema",
+        title: "Descubra o que está por trás do baixo uso",
+        paragraphs: [
+          "Imagine que duas unidades oferecem o mesmo cartão, mas uma delas tem menos adesões. Antes de comparar fornecedores, pergunte se as pessoas entendem as regras e se encontram estabelecimentos nos locais e horários em que trabalham. A resposta ajuda a decidir entre melhorar a comunicação, rever o atendimento ou cotar outra solução.",
+        ],
+      },
+      {
+        id: "decisao-com-prazo",
+        title: "Leve uma decisão com prazo para RH e financeiro",
+        paragraphs: [
+          "Para cada benefício, escreva qual problema precisa ser resolvido e como a empresa vai verificar o resultado. Registre a decisão de manter, ajustar condições ou comparar propostas, com um responsável e uma data para revisar o indicador escolhido.",
+        ],
+      },
+    ],
+    relatedSlugs: ["indicadores-rh-beneficios", "checklist-renovacao-beneficios", "governanca-beneficios-cfo-rh"],
+    cta: {
+      title: "Quer revisar os benefícios da sua empresa?",
+      text: "Use o diagnóstico para organizar as prioridades do RH antes de conversar com fornecedores.",
+      label: "Fazer diagnóstico gratuito de benefícios",
+      href: "/diagnostico",
+    },
+  },
+  {
     slug: "folha-pagamento-trocar-instituicao-ou-renegociar",
     title: "Folha de pagamento: vale trocar de instituição ou renegociar onde sua empresa está?",
     description: "Compare condições atuais, rotina do RH e custo da transição para decidir se vale mudar a instituição da folha ou renegociar.",
