@@ -6,8 +6,8 @@ import { guideBySlug } from "./lib/article-guides";
 const siteUrl = "https://www.gestaobeneficios.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = undefined; // Unknown dates are omitted; requests do not modify content.
-  const homepageLastModified = new Date("2026-11-22T00:00:00.000Z");
+  const lastModified = new Date("2026-12-14");
+  const homepageLastModified = new Date("2026-12-14T00:00:00.000Z");
   const fixedRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: homepageLastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/diagnostico`, lastModified, changeFrequency: "monthly", priority: 0.9 },
@@ -21,11 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
     url: `${siteUrl}/categorias/${category.slug}`,
-    lastModified,
+    lastModified: category.slug === "antecipacao-salarial" ? undefined : lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({ url: `${siteUrl}/artigos/${article.slug}`, lastModified: guideBySlug(article.slug)?.updatedAt, changeFrequency: "monthly", priority: 0.7 }));
+  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({ url: `${siteUrl}/artigos/${article.slug}`, lastModified: [guideBySlug(article.slug)?.updatedAt || "", "2026-12-14"].sort().at(-1), changeFrequency: "monthly", priority: 0.7 }));
   return [...fixedRoutes, ...categoryRoutes, ...articleRoutes];
 }

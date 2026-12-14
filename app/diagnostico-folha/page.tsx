@@ -18,13 +18,13 @@ import { SiteHeader } from "../components/SiteHeader";
 import { FolhaDiagnostic } from "../components/FolhaDiagnostic";
 
 export const metadata: Metadata = {
-  title: "Quanto vale a folha da sua empresa? | Diagnóstico gratuito",
-  description: "Descubra em 4 minutos se vale a pena mudar a forma como sua empresa paga os salários ou ficar onde está. Diagnóstico independente e gratuito.",
+  title: "Banco da folha: diagnóstico gratuito para empresas",
+  description: "Vale renegociar com o banco ou mudar a operação? Informe a rotina de pagamento da empresa para receber uma análise da folha.",
   keywords: ["folha de pagamento", "trocar instituição da folha", "pagamento de salários empresa", "conta salário para funcionários"],
   alternates: { canonical: "https://www.gestaobeneficios.com.br/diagnostico-folha" },
   openGraph: {
-    title: "Quanto vale a folha da sua empresa?",
-    description: "Diagnóstico independente e gratuito sobre a estrutura de pagamento de salários da sua empresa.",
+    title: "Banco da folha: diagnóstico gratuito para empresas",
+    description: "Vale renegociar com o banco ou mudar a operação? Informe a rotina de pagamento da empresa para receber uma análise da folha.",
     url: "https://www.gestaobeneficios.com.br/diagnostico-folha",
     type: "website",
   },
@@ -84,7 +84,7 @@ export default function DiagnosticoFolhaPage() {
       <section className="folha-hero">
         <div className="folha-hero-copy">
           <p className="folha-kicker">Diagnóstico independente da folha</p>
-          <h1>Quanto vale a folha da sua empresa?</h1>
+          <h1>Vale trocar o banco da folha?</h1>
           <p className="folha-hero-lead">Diagnóstico sobre onde seus colaboradores recebem o salário, e se vale a pena mudar ou ficar onde está.</p>
           <div className="folha-hero-actions">
             <a className="button folha-primary-button" href="#iniciar-diagnostico" data-folha-start="hero">Fazer o diagnóstico</a>

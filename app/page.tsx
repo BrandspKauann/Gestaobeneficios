@@ -10,8 +10,8 @@ export default function Home() {
         <div className="hero-glow hero-glow-one" /><div className="hero-glow hero-glow-two" />
         <div className="hero-copy">
           <p className="eyebrow"><span /> CONSULTORIA PARA RH E FINANCEIRO</p>
-          <h1>Gestão de benefícios com profundidade. <em>Uma parceria para decidir.</em></h1>
-          <p className="hero-lead">Descubra onde o RH perde tempo, dinheiro e segurança. Em menos de três minutos, identifique uma prioridade clara de ação a partir dos gargalos operacionais.</p>
+          <h1>Benefícios corporativos. <em>O que vale manter?</em></h1>
+          <p className="hero-lead">Revise custos, adesão e atendimento dos benefícios da sua empresa. Faça um diagnóstico gratuito e descubra por onde começar a revisão.</p>
           <div className="hero-actions"><a className="button" href="/diagnostico">Solicitar diagnóstico de perfil</a><a className="text-link" href="/sobre-o-metodo"><i>▶</i> Ver como funciona</a></div>
           <div className="hero-proof"><span className="mini-seal">H</span><p><strong>Resultado inicial em menos de 3 minutos</strong><br />Experiência Hirayama: relacionamento com mais de 124 CNPJs. Escuta, análise e acompanhamento para decisões empresariais. Diagnóstico inicial sem custo.</p></div>
         </div>

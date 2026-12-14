@@ -1,3 +1,4 @@
+import searchCopy from "./search-copy.json";
 import { articleGuides } from "./article-guides";
 
 export type Article = { slug: string; title: string; description: string; category: string; focus: string; checklist: string[] };
@@ -24,9 +25,10 @@ const existingArticleRows: [string, string, string, string, string, string[]][] 
 
 const existingArticles: Article[] = existingArticleRows.map(([slug,title,description,category,focus,checklist]) => ({ slug, title, description, category, focus, checklist }));
 
-export const articles: Article[] = [
+const entries: Article[] = [
   ...articleGuides,
   ...existingArticles.filter((article) => !articleGuides.some((guide) => guide.slug === article.slug)),
 ];
 
+export const articles: Article[] = entries.map(entry => ({ ...entry, ...searchCopy[entry.slug as keyof typeof searchCopy] }));
 export const articleBySlug = (slug: string) => articles.find((article) => article.slug === slug);

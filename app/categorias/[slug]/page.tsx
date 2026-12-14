@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
-  const title = `${category.title} para empresas`;
+  const title = category.slug !== "antecipacao-salarial" ? category.headline : `${category.title} para empresas`;
   const url = `/categorias/${category.slug}`;
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "www.gestaobeneficios.com.br";

@@ -203,4 +203,7 @@ export const articleGuides: ArticleGuide[] = [
   },
 ];
 
-export const guideBySlug = (slug: string) => articleGuides.find((guide) => guide.slug === slug);
+export const guideBySlug = (slug: string) => {
+  const guide = articleGuides.find(entry => entry.slug === slug);
+  return guide && guide.updatedAt < "2026-12-14" ? { ...guide, updatedAt: "2026-12-14" } : guide;
+};

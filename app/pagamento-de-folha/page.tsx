@@ -6,8 +6,8 @@ import { PayrollContact } from '../components/PayrollContact';
 import './payroll.css';
 
 const canonical = 'https://www.gestaobeneficios.com.br/pagamento-de-folha';
-const title = 'Pagamento de folha para empresas';
-const description = 'Avalie pagamento de salários, conta digital, comprovantes e integração com ERP para simplificar a rotina do RH, DP e financeiro.';
+const title = "Pagamento de salários para empresas: compare soluções";
+const description = "Avalie integração com o ERP, autorização dos lotes e comprovantes para escolher como pagar a equipe.";
 const image = 'https://www.gestaobeneficios.com.br/images/pagamento-folha-rh.webp';
 
 export const metadata: Metadata = {
@@ -53,7 +53,7 @@ export default function PagamentoFolhaPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <header className="payroll-hero">
       <img src="/images/pagamento-folha-rh.webp" alt="Profissionais de RH revisando a operação da empresa" width={1440} height={810} fetchPriority="high" />
-      <div className="payroll-wrap"><p className="payroll-kicker">Gestão de Benefícios by Hirayama</p><h1>Pagamento de folha.<br /><span>Mais eficiência para sua empresa.</span></h1><p>Do pagamento dos salários aos comprovantes: conheça uma solução digital e avalie como <strong>simplificar a rotina do RH, do DP e do financeiro.</strong></p><a className="button" href="#analise-folha">Quero avaliar a folha da minha empresa <FaArrowRight aria-hidden="true" /></a><p className="payroll-hero-note">Primeiro entendemos sua operação. Depois, discutimos a solução.</p></div>
+      <div className="payroll-wrap"><p className="payroll-kicker">Gestão de Benefícios by Hirayama</p><h1>Pagamento de salários.<br /><span>Do arquivo à conferência.</span></h1><p>Do pagamento dos salários aos comprovantes: conheça uma solução digital e avalie como <strong>simplificar a rotina do RH, do DP e do financeiro.</strong></p><a className="button" href="#analise-folha">Quero avaliar a folha da minha empresa <FaArrowRight aria-hidden="true" /></a><p className="payroll-hero-note">Primeiro entendemos sua operação. Depois, discutimos a solução.</p></div>
     </header>
     <div className="payroll-audience"><div className="payroll-wrap"><span>RH e departamento pessoal</span><span>Financeiro e tesouraria</span><span>Empresas com equipes em crescimento</span></div></div>
     <section className="payroll-section payroll-wrap" aria-labelledby="payroll-pain-title">

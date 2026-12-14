@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "www.gestaobeneficios.com.br";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
   const requestBase = new URL(`${protocol}://${host}`);
-  const title = "Faça cotação agora | Gestão de benefícios corporativos";
-  const description = "Uma análise da operação de benefícios para RH e financeiro decidirem com segurança. Atendimento próximo, diagnóstico de perfil e acompanhamento pela Hirayama.";
+  const title = "Consultoria em benefícios corporativos para RH e financeiro";
+  const description = "Revise custos, adesão e atendimento dos benefícios da sua empresa. Faça um diagnóstico gratuito e descubra por onde começar a revisão.";
 
   return {
     metadataBase: requestBase,
