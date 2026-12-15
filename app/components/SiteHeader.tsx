@@ -21,17 +21,22 @@ export function Brand() {
   </a>;
 }
 
-export function SiteHeader() {
+export function SiteHeader({ categories }: { categories?: { shortTitle: string; slug: string }[] }) {
   const path = usePathname();
+  const desktop = useRef<HTMLDetailsElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (event: Event) => {
-      if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false;
+      for (const item of [menu.current, desktop.current]) {
+        if (item?.open && !item.contains(event.target as Node)) item.open = false;
+      }
     };
     const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && menu.current?.open) {
-        menu.current.open = false;
-        menu.current.querySelector("summary")?.focus();
+      if (event.key !== "Escape") return;
+      for (const item of [menu.current, desktop.current]) {
+        if (!item?.open) continue;
+        item.open = false;
+        item.querySelector("summary")?.focus();
       }
     };
     document.addEventListener("keydown", escape);
@@ -47,7 +52,17 @@ export function SiteHeader() {
   return (
     <header className="gb-head">
       <Brand />
-      <nav className="gb-links" aria-label="Navegação principal">{nav}</nav>
+      <nav className="gb-links" aria-label="Navegação principal">
+        {categories ? <>
+          <details ref={desktop} className="report-categories">
+            <summary>Categorias</summary>
+            <div>{categories.map(item => <a key={item.slug} href={`/categorias/${item.slug}`}>{item.shortTitle}</a>)}
+              <a href="/categorias">Todas as categorias</a>
+            </div>
+          </details>
+          {nav.slice(1, 3)}
+        </> : nav}
+      </nav>
       <a className="gb-start" href="/diagnostico">Diagnóstico gratuito</a>
       <details ref={menu} className="gb-menu">
         <summary aria-label="Menu de navegação"><span /><span /></summary>

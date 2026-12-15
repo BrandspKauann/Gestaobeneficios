@@ -2,6 +2,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "../../components/SiteFooter";
+import { categories } from "../../lib/category-data";
+import { chamados } from "../../lib/chamados";
+import { ChamadosArticle } from "../ChamadosArticle";
 import { SiteHeader } from "../../components/SiteHeader";
 import { articleBySlug, articles } from "../../lib/article-data";
 import { BenefitsComparisonArticle } from "../../components/BenefitsComparisonArticle";
@@ -44,6 +47,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ],
   };
   const updatedLabel = guide ? new Date(`${guide.updatedAt}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" }) : "";
+  const magazine = article.slug === chamados.slug;
   const comparison = article.slug === "beneficio-flexivel-ou-va-vr";
   const contents = guide?.sections ?? (comparison ? [
     { id: "modelo", title: "O modelo da empresa" },
@@ -64,10 +68,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     .slice(0, Math.max(3, guide?.relatedSlugs.length ?? 0)).map(preview);
 
   return (
-    <main>
-      <SiteHeader />
+    <main className={magazine ? "magazine" : undefined}>
+      <SiteHeader categories={magazine ? categories.map(({ shortTitle, slug }) => ({ shortTitle, slug })) : undefined} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <article className="read">
+      {magazine ? <ChamadosArticle canonical={canonical} /> : <article className="read">
         <header className="read-head">
           <div>
             <a className="read-back" href="/artigos"><FiArrowLeft aria-hidden="true" /> Biblioteca</a>
@@ -114,7 +118,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </>}
           </div>
         </div>
-      </article>
+      </article>}
       <section className="read-next" aria-label="Artigos relacionados">
         <div>
           <h2>Continue a leitura</h2>

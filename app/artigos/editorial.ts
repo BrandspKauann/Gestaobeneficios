@@ -40,7 +40,6 @@ const fallback: Record<string, keyof typeof covers> = {
   "sinistralidade-plano-saude-empresa": "records",
   "beneficio-flexivel-ou-va-vr": "meal",
   "politica-de-beneficios-clara": "law",
-  "reduzir-chamados-rh-beneficios": "mobile",
   "auditoria-beneficios-corporativos": "operations",
   "indicadores-rh-beneficios": "planning",
   "onboarding-beneficios-colaboradores": "hiring",

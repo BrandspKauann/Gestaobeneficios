@@ -9,6 +9,7 @@ import "./sections.css";
 import "./library.css";
 import "./diagnostics.css";
 import "./home.css";
+import "./artigos/magazine.css";
 
 const googleAnalyticsId = "G-2KSF7X3CDQ";
 

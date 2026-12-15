@@ -257,3 +257,28 @@ test("home and library preserve image navigation and the full article catalog", 
   assert.ok(paths.length >= 30);
   for (const link of paths) assert.ok(library.includes(`href="${link}"`), link);
 });
+
+test("renders the RH feature, copyable notice and five sections at its original URL", async () => {
+  const path = "/artigos/reduzir-chamados-rh-beneficios";
+  const url = "https://www.gestaobeneficios.com.br" + path;
+  const response = await render(path);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(html.includes('<link rel="canonical" href="' + url + '"'));
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
+  assert.ok(html.includes("<title>Como reduzir os chamados sobre benefícios no RH</title>"));
+  assert.match(html, /"@type":"BlogPosting"/);
+  assert.match(html, /"dateModified":"2026-12-15"/);
+  assert.match(html, /"name":"Gestão de Benefícios"/);
+  for (const anchor of ["aviso", "data", "comunicado", "exemplo", "resultado"]) {
+    assert.ok(html.includes('href="#' + anchor + '"'));
+    assert.equal(html.split('id="' + anchor + '"').length, 2);
+  }
+  for (const copy of ["Copiar comunicado", "29 de abril, até as 10h", "4 em 100", "2 em 100", 'href="/diagnostico"', "chamados-rh-celular.webp", "reduzir-chamados-rh-beneficios.webp"]) {
+    assert.ok(html.includes(copy), copy);
+  }
+  assert.doesNotMatch(html, /Como avançar sem improviso/);
+  const xml = await (await render("/sitemap.xml")).text();
+  assert.equal(xml.split("<loc>" + url + "</loc>").length, 2);
+  assert.match(xml.split("<loc>" + url + "</loc>")[1].split("</url>")[0], /<lastmod>2026-12-15/);
+});

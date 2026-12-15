@@ -1,3 +1,4 @@
+import { chamados } from "./chamados";
 import { weeklyGuides20261209 } from "./weekly-guides-20261209";
 import { weeklyGuides20261202 } from "./weekly-guides-20261202";
 import { weeklyGuides20261118 } from "./weekly-guides-20261118";
@@ -205,6 +206,7 @@ export const articleGuides: ArticleGuide[] = [
     relatedSlugs: ["dependentes-plano-empresarial-inclusao-elegibilidade", "beneficios-corporativos-por-onde-comecar", "indicadores-rh-beneficios"],
     cta: { title: "Quer ampliar o pacote com um objetivo claro?", text: "Organize demanda, orçamento e operação antes de escolher um novo benefício para a empresa.", label: "Solicitar diagnóstico de benefícios", href: "/diagnostico" },
   },
+  chamados,
 ];
 
 export const guideBySlug = (slug: string) => {
