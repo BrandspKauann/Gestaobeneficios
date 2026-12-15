@@ -39,7 +39,7 @@ export function SiteFooter() {
           <div>
             <b>Explore</b>
             <a href="/categorias">Categorias</a>
-            <a href="/artigos">Biblioteca</a>
+            <a href="/artigos">Base de conhecimento</a>
             <a href="/sobre-o-metodo">Nosso método</a>
             <a href="/para-quem-e">Para quem é</a>
           </div>

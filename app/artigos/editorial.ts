@@ -2,7 +2,7 @@ import artwork from "./report-art.json";
 import type { Article } from "../lib/article-data";
 import { guideBySlug } from "../lib/article-guides";
 
-// A biblioteca agrupa os termos editoriais mais específicos em temas de navegação.
+// A base de conhecimento agrupa os termos editoriais mais específicos em temas de navegação.
 function topicFor(slug: string, category: string) {
   if (category === "Folha de pagamento") return "Folha de pagamento";
   if (/plano|saude|dependentes/.test(slug)) return "Saúde";

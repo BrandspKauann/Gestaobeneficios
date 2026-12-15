@@ -1,0 +1,258 @@
+/* Nosso método */
+.method-page {
+  --mp-gold: #956011;
+  --mp-line: #153f382e;
+  background: var(--white);
+  color: var(--teal-deep);
+}
+.method-page :is(h1, h2, h3) {
+  font-family: var(--gb-serif);
+  font-weight: 590;
+  letter-spacing: -.048em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.method-page h2 { font-size: clamp(37px, 3.58vw, 64px) }
+.method-page em { color: var(--mp-gold) }
+.method-page :is(a,summary):focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
+.method-page .gb-sub { max-width: 56ch; font-size: clamp(16px, 1.17vw, 21px) }
+.method-page .gb-label { color: var(--mp-gold) }
+.method-page .gb-more { gap: .65em }
+
+/* Capa */
+.mp-hero {
+  isolation: isolate;
+  position: relative;
+  background: #072f24;
+  color: var(--gb-sand);
+  display: grid;
+  min-height: clamp(490px, 42vw, 820px);
+}
+.mp-hero > img, .mp-hero::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 64% 40%;
+  z-index: -1;
+}
+.mp-hero::after {
+  content: "";
+  background: linear-gradient(90deg, #02291fd6, #042c22b8 30%, #01201763 47%, transparent 65%);
+}
+.mp-hero .gb-label, .mp-stage .gb-label, .mp-example .gb-label { color: var(--gb-sand) }
+.mp-hero .gb-wrap { padding-block: clamp(60px, 5.5vw, 118px) }
+.mp-hero h1 { font-size: clamp(52px, 5.36vw, 105px); line-height: 1.04; font-weight: 630 }
+.mp-hero em, .mp-example em { color: #efb54e }
+.mp-hero .gb-sub {
+  font-size: clamp(17px, 1.29vw, 24px);
+  width: min(40vw, 47ch);
+  line-height: 1.55;
+  color: #fffdf7;
+  margin-block: 1.4em 2em;
+}
+.mp-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 640;
+  font-size: clamp(15px, 1.09vw, 21px);
+}
+.mp-jump svg {
+  width: 2.8em;
+  height: 2.8em;
+  border: 1px solid var(--amber);
+  padding: .68em;
+  border-radius: 50%;
+  color: #efb54e;
+}
+.mp-jump:hover svg { background: #efb54e; color: var(--teal-deep) }
+
+/* Consultor */
+.mp-advisor {
+  display: grid;
+  grid-template-columns: .82fr 1.18fr;
+  align-items: center;
+  gap: min(7.4vw, 140px);
+  max-width: 1330px;
+}
+.mp-portrait {
+  position: relative;
+  width: min(100%, 425px);
+  justify-self: end;
+  padding: 0 7% 7% 0;
+  isolation: isolate;
+}
+.mp-portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 13% 0 0 16%;
+  border-radius: 4px 68px 4px 68px;
+  background: repeating-radial-gradient(ellipse at 100% 0%, #e7b25766 0 1px, transparent 1.5px 8px), var(--teal);
+}
+.mp-portrait img { border-radius: 4px 68px 4px 68px; width: 100%; display: block }
+.mp-portrait a {
+  position: absolute;
+  display: flex;
+  right: 0;
+  bottom: 0;
+  align-items: center;
+  gap: 1.3em;
+  padding: 1.2em 1.5em;
+  background: var(--teal-deep);
+  color: var(--gb-sand);
+  font-size: 14px;
+  font-weight: 620;
+  border-radius: 8px 0 4px;
+}
+.mp-portrait a:hover { background: #114f46 }
+.mp-portrait svg { color: var(--amber); font-size: 20px }
+.mp-advisor .gb-label { margin-bottom: 1em }
+.mp-role { margin-top: .72em; font-size: clamp(14px,1.02vw,19px); font-weight: 620 }
+.mp-advisor .gb-sub + .gb-sub { margin-top: .8em }
+.mp-advisor .gb-more svg:first-child { font-size: 1.2em; transform: none }
+
+/* Etapas */
+.mp-stages { background: var(--paper) }
+.mp-flow { position: relative; min-height: min(38vw, 690px) }
+.mp-flow h2 { font-size: clamp(34px, 3.36vw, 60px) }
+.mp-steps { margin-top: clamp(26px, 2.9vw, 54px); width: 49%; border-top: 1px solid var(--mp-line) }
+.mp-stage details { border-bottom: 1px solid var(--mp-line) }
+.mp-stage summary {
+  display: grid;
+  cursor: pointer;
+  grid-template-columns: 2.4em 1fr auto;
+  align-items: center;
+  padding-block: 1em;
+  list-style: none;
+  font-weight: 640;
+  font-size: clamp(17px, 1.4vw, 25px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+}
+.mp-stage summary::-webkit-details-marker { display: none }
+.mp-stage summary span { font: italic 560 1.05em/1 var(--gb-serif); color: var(--mp-gold) }
+.mp-stage summary svg { font-size: 1.2em; stroke-width: 1.5 }
+.mp-stage summary:hover, .mp-stage [open] summary svg { color: var(--mp-gold) }
+.mp-stage [open] summary svg { transform: rotate(45deg) }
+.mp-stage details p {
+  color: #38564e;
+  margin: -.3em 0 1.5em;
+  padding-inline: calc(clamp(17px, 1.4vw, 25px) * 2.4) 5%;
+  font-size: clamp(15px, 1.1vw, 20px);
+  line-height: 1.62;
+}
+.mp-stage figure {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 56%;
+  background: var(--teal-deep);
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mp-stage details[open] + figure, .mp-steps:not(:has(details[open])) .mp-stage:first-child figure { display: flex }
+.mp-stage figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% center; z-index: -1 }
+.mp-stage figcaption {
+  margin-top: auto;
+  width: 100%;
+  padding: 28% 8% 8%;
+  background: linear-gradient(transparent, #02251fec 73%);
+  font: italic 520 clamp(23px, 2.1vw, 38px)/1.22 var(--gb-serif);
+  text-wrap: balance;
+  letter-spacing: -.03em;
+}
+.mp-stage .gb-label { font-family: var(--font-inter); font-style: normal; margin-bottom: 1em }
+
+/* Exemplo de renovação */
+.mp-example { background: linear-gradient(114deg, #0c433a, #072c28 72%); color: var(--gb-sand) }
+.mp-example .gb-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: min(8vw, 136px);
+}
+.mp-example .gb-sub, .mp-choice p, .mp-choice dd { color: #dce6de; line-height: 1.58 }
+.mp-example .gb-sub { max-width: 43ch }
+.mp-costs {
+  display: flex;
+  margin-block: 2em 1em;
+  font-size: clamp(14px, 1.02vw, 19px);
+  gap: 8%;
+}
+.mp-costs div + div { padding-left: 8%; border-left: 1px solid #f6ecd942 }
+.mp-costs dt { font-weight: 680; margin-bottom: .4em }
+.mp-costs dd:last-child {
+  margin-top: .3em;
+  color: #efb54e;
+  font: 530 clamp(25px, 2.22vw, 38px)/1.2 var(--gb-serif);
+  letter-spacing: -.04em;
+}
+.mp-note { color: #b7cbc2; font-size: clamp(12px, .9vw, 16px) }
+.mp-choice { font-size: clamp(15px, 1.09vw, 19px) }
+.mp-choice h3 { font-size: clamp(25px, 2.1vw, 40px); margin-bottom: .55em }
+.mp-choice dl { margin-top: 1.55em }
+.mp-choice dl div {
+  border-top: 1px solid #eae1c538;
+  padding: 1em 0;
+  display: grid;
+  gap: 1em;
+  grid-template-columns: 6.5em 1fr;
+}
+.mp-choice dt { font-weight: 660; line-height: 1.58; color: #efb54e }
+.mp-choice .gb-more { margin-top: .55em }
+.mp-choice a:hover { color: #efb54e }
+.mp-start { display: flex; align-items: center; justify-content: space-between; gap: 2em }
+.mp-start .gb-action { background: #efb54e; flex-shrink: 0 }
+.mp-start .gb-action:hover { background: #ffcb65 }
+.mp-start .gb-sub { max-width: 61ch }
+
+@media (max-width: 1000px) {
+  .mp-advisor { gap: 5vw; grid-template-columns: .78fr 1.22fr }
+  .mp-hero .gb-sub { width: 49% }
+  .mp-hero h1 { font-size: 5.8vw }
+  .mp-flow h2 { font-size: 3.8vw }
+  .mp-stage details p { padding-inline: 0 2% }
+  .mp-stage figure { left: 54% }
+  .mp-example .gb-wrap { gap: 5vw }
+  .mp-choice dl div { display: block }
+  .mp-choice dd { margin-top: .24em }
+  .mp-costs { gap: 5% }
+  .mp-costs div + div { padding-left: 5% }
+}
+@media (max-width: 760px) {
+  .mp-hero { display: flex; min-height: 0; flex-direction: column; background: #062a21 }
+  .mp-hero > img { width: 100%; position: relative; height: clamp(255px, 68vw, 390px); object-position: 83% center }
+  .mp-hero::after {
+    bottom: auto;
+    height: clamp(255px, 68vw, 390px);
+    background: linear-gradient(transparent 51%, #062a21 100%);
+  }
+  .mp-hero .gb-wrap { margin-top: -44px; padding-block: 0 36px }
+  .mp-hero h1 { font-size: clamp(33px, 10.15vw, 58px) }
+  .mp-hero .gb-sub { width: auto; font-size: 16px; margin-block: 1.15em 1.3em; max-width: 48ch }
+  .mp-hero .gb-label { margin-bottom: 11px }
+  .mp-advisor, .mp-example .gb-wrap { grid-template-columns: 100%; gap: 34px }
+  .mp-portrait { width: min(82%, 335px); justify-self: center; padding: 0 22px 22px 0 }
+  .mp-portrait a { font-size: 13px; padding: .96em 1.2em }
+  .mp-portrait img, .mp-portrait::before { border-radius: 4px 46px 4px 46px }
+  .method-page h2 { font-size: clamp(30px, 8.1vw, 44px) }
+  .mp-steps { width: 100% }
+  .mp-stage figure { position: relative; inset: auto; aspect-ratio: 1.45; border-radius: 14px; margin-bottom: 20px }
+  .mp-stage:has(details[open]) details { border: 0 }
+  .mp-steps:not(:has(details[open])) .mp-stage:first-child figure { display: none }
+  .mp-stage figcaption { font-size: clamp(19px, 5.4vw, 28px); padding: 17% 5% 6% }
+  .mp-stage .gb-label { font-size: 10px; margin-bottom: .65em }
+  .mp-stage summary { grid-template-columns: 2em 1fr auto; gap: .4em; font-size: 16px }
+  .mp-costs { gap: 6%; font-size: clamp(12px, 3.5vw, 16px) }
+  .mp-costs div + div { padding-left: 6% }
+  .mp-costs dd:last-child { font-size: clamp(22px, 6.8vw, 32px) }
+  .mp-start { align-items: flex-start; flex-direction: column; gap: 24px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mp-stage [open] + figure { animation: mp-reveal .36s ease-out }
+  @keyframes mp-reveal { from { opacity: .25 } to { opacity: 1 } }
+}

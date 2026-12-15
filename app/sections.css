@@ -41,7 +41,7 @@
 .gbx-button { padding: 1em 1.5em; text-align: center; border-radius: 8px; background: var(--teal); color: var(--white); }
 .gbx-button:hover { background: var(--teal-deep); }
 .gbx :is(.gbx-button,.gbx-link) svg { font-size: 1.3em; }
-.gbx-cover, .gbx-principles, .gbx-signs, .gbx-callout { color: var(--white); background: var(--teal-deep); }
+.gbx-cover, .gbx-signs, .gbx-callout { color: var(--white); background: var(--teal-deep); }
 .gbx em { color: var(--amber); }
 .gbx-cover { position: relative; isolation: isolate; }
 .gbx-cover > img { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 57%; height: 100%; object-fit: cover; }
@@ -81,19 +81,8 @@
 .gbx-profile li + li { margin-top: .4em; }
 .gbx-profile li svg, .gbx-callout li svg { position: relative; top: 3px; color: var(--amber); stroke-width: 3; }
 
-/* Method */
-.gbx .gbx-steps, .gbx-signal-grid { display: grid; gap: clamp(24px, 2.9vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(32px, 3.4vw, 54px); }
-.gbx-steps li { display: flex; flex-direction: column; }
-.gbx-steps .gbx-photo { aspect-ratio: 1.5; margin-bottom: 25px; }
-.gbx-steps h3 { font: 600 clamp(23px, 1.95vw, 33px)/1.19 var(--serif); }
-.gbx-steps h3 + p { color: var(--muted); padding-bottom: 1.45em; }
-.gbx-example { margin-top: auto; border-top: 1px solid var(--line); padding-top: 1em; font-size: .95em; }
-.gbx-example strong { display: block; margin-bottom: .25em; }
-.gbx-principles .gbx-wrap, .gbx-faq { display: grid; grid-template-columns: 4fr 5fr; gap: var(--gap); }
-.gbx-benefits article { display: flex; gap: 1.4em; align-items: flex-start; }
-.gbx-benefits article + article { padding-top: 1.5em; margin-top: 1.5em; border-top: 1px solid rgb(255 255 255 / .22); }
-.gbx-benefits svg { color: var(--amber); font-size: 1.6em; }
-.gbx-benefits h3 + p { margin-top: .45em; }
+.gbx-signal-grid { display: grid; gap: clamp(24px, 2.9vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(32px, 3.4vw, 54px); }
+.gbx-faq { display: grid; grid-template-columns: 4fr 5fr; gap: var(--gap); }
 
 /* Detailed category reports */
 .gbx-guide { padding-block: 26px clamp(50px, 4.9vw, 90px); }
@@ -165,7 +154,7 @@
   .gbx-copy { width: auto; padding: 38px 0 22px; }
   .gbx-copy .gbx-lead { width: 100%; }
   .gbx-cta .gbx-wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .gbx-split, .gbx-profile, .gbx-myth, .gbx-directory, .gbx-wide, .gbx .gbx-steps, .gbx-signal-grid, .gbx-principles .gbx-wrap, .gbx-faq { grid-template-columns: 1fr; }
+  .gbx-split, .gbx-profile, .gbx-myth, .gbx-directory, .gbx-wide, .gbx-signal-grid, .gbx-faq { grid-template-columns: 1fr; }
   .gbx-directory { gap: 44px; }
   .gbx-topic { gap: 20px; }
   .gbx-topic h2 { font-size: 27px; }
@@ -173,8 +162,6 @@
   .gbx-profile .gbx-photo, .gbx-wide .gbx-photo, .gbx-process .gbx-photo, .gbx-guide .gbx-photo { aspect-ratio: 1.55; }
   .gbx-guide .gbx-photo { order: -1; aspect-ratio: 2; }
   .gbx-profile + .gbx-profile { padding-top: 44px; }
-  .gbx .gbx-steps { gap: 46px; }
-  .gbx-steps .gbx-photo { margin-bottom: 20px; }
   .gbx-jumps .gbx-wrap { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 1.4em; }
   .gbx-jumps:has(svg) .gbx-wrap { grid-template-columns: 1fr; }
   .gbx-jumps:has(svg) a { justify-content: space-between; }

@@ -144,6 +144,9 @@
   .report-cover img {object-position:50% 42%}
   .report-cover::after {background:linear-gradient(90deg,#001a15a3 21%,#061e15a1 41%,transparent 60%)}
 }
+@media (min-width:931px) and (max-width:1120px) {
+  .magazine .gb-links {gap:2.2vw}
+}
 @media (max-width:930px) {
   .magazine {--report-nav:72px}
   .magazine .gb-head {padding-inline:4%}

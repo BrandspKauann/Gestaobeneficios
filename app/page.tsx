@@ -58,7 +58,7 @@ export default function Home() {
 
       <section className="gb-wrap gb-reading">
         <div className="gb-reading-head">
-          <div><p className="gb-label">Biblioteca</p><h2>Guias para quem <em>decide.</em></h2></div>
+          <div><p className="gb-label">Base de conhecimento</p><h2>Guias para quem <em>decide.</em></h2></div>
           <a className="gb-more" href="/artigos">Ver todos os artigos <LuMoveRight /></a>
         </div>
         <div className="gb-guides">

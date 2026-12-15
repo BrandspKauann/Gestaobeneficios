@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   ["/categorias", "Categorias"],
-  ["/artigos", "Biblioteca"],
+  ["/artigos", "Base de conhecimento"],
   ["/sobre-o-metodo", "Nosso método"],
   ["/para-quem-e", "Para quem é"],
 ];

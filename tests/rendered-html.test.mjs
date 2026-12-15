@@ -323,3 +323,20 @@ test("every catalog entry serves a complete, illustrated magazine article", asyn
   }
   assert.equal(intros.size, pages.length);
 });
+
+test("presents the adviser, method and knowledge base without changing destinations", async () => {
+  for (const route of ["/sobre-o-metodo", "/artigos", "/artigos/checklist-renovacao-beneficios"]) {
+    const response = await render(route);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes('href="/artigos"') && html.includes("Base de conhecimento"), route);
+    assert.ok(!/biblioteca/i.test(html), route);
+    assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1);
+    if (route === "/sobre-o-metodo") {
+      assert.ok(html.includes("Ewerton Hirayama"));
+      assert.ok(html.includes('href="#etapas"') && html.includes('id="etapas"'));
+      assert.ok(html.includes('href="/diagnostico"'));
+      assert.equal((html.match(/<details[^>]*name="etapa"/g) || []).length, 4);
+    }
+  }
+});

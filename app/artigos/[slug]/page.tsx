@@ -39,7 +39,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       { "@type": "BlogPosting", "@id": `${canonical}#article`, headline: article.title, description: article.description, mainEntityOfPage: canonical, url: canonical, inLanguage: "pt-BR", articleSection: article.category, dateModified: modifiedOn(article.slug), image: `https://www.gestaobeneficios.com.br${cover.image}`, ...(guide?.publishedAt ? { datePublished: guide.publishedAt } : {}), author: { "@type": "Organization", name: "Gestão de Benefícios", url: "https://www.gestaobeneficios.com.br" }, publisher: { "@type": "Organization", name: "Gestão de Benefícios", url: "https://www.gestaobeneficios.com.br" } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Início", item: "https://www.gestaobeneficios.com.br" },
-        { "@type": "ListItem", position: 2, name: "Biblioteca", item: "https://www.gestaobeneficios.com.br/artigos" },
+        { "@type": "ListItem", position: 2, name: "Base de conhecimento", item: "https://www.gestaobeneficios.com.br/artigos" },
         { "@type": "ListItem", position: 3, name: article.title, item: canonical },
       ] },
     ],
@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <section className="read-next" aria-label="Artigos relacionados">
         <div>
           <h2>Continue a leitura</h2>
-          <a href="/artigos">Toda a biblioteca <FiArrowRight aria-hidden="true" /></a>
+          <a href="/artigos">Ver base de conhecimento <FiArrowRight aria-hidden="true" /></a>
         </div>
         <div className="shelf-grid">
           {related.map(item => (

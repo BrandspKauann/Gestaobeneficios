@@ -25,12 +25,12 @@ export function Library({ articles }: { articles: Preview[] }) {
     <section className="shelf" aria-labelledby="shelf-title">
       <div className="shelf-intro">
         <div>
-          <p className="ink-label">Biblioteca prática</p>
+          <p className="ink-label">Base de conhecimento</p>
           <h1 id="shelf-title">Guias para administrar <em>benefícios e folha</em></h1>
         </div>
         <div className="shelf-find" role="search">
           <FiSearch size={21} aria-hidden="true" />
-          <input type="search" value={search} aria-label="Buscar na biblioteca"
+          <input type="search" value={search} aria-label="Buscar na base de conhecimento"
             placeholder="Buscar por tema ou palavra" onChange={e => setSearch(e.target.value)} />
           {search && <button type="button" aria-label="Limpar busca" onClick={() => setSearch("")}><FiX size={20} aria-hidden="true" /></button>}
         </div>
