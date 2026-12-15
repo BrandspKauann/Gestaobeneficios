@@ -141,6 +141,38 @@ export default function MethodPage() {
       </section>
       <Stages />
       <Example />
+      <section className="gb-wrap mp-questions" aria-labelledby="mp-questions-title">
+        <div>
+          <p className="gb-label">Dúvidas de quem decide</p>
+          <h2 id="mp-questions-title">O que levar para<br /> <em>a primeira conversa?</em></h2>
+          <p className="gb-sub">Comece com uma situação que o RH precisa resolver. Se já souber quantas pessoas usam o benefício, em quais cidades trabalham e quando vence o contrato, conte isso ao Ewerton.</p>
+          <img loading="lazy" src="/images/equipe-rh-operacao-beneficios-ai.webp" alt="Equipe de RH reunida para revisar os benefícios da empresa" />
+        </div>
+        <div>
+          <details open>
+            <summary>Preciso reunir todos os contratos antes? <LuPlus aria-hidden="true" /></summary>
+            <p>Você pode começar com a dúvida e o prazo da decisão. Para discutir uma renovação, por exemplo, ajudam a última fatura, o número de pessoas atendidas e a proposta recebida. Na primeira conversa, prefira dados gerais da equipe, sem nomes ou informações de saúde individuais.</p>
+          </details>
+          <details>
+            <summary>O vale-refeição tem pouca aceitação. Como investigar? <LuPlus aria-hidden="true" /></summary>
+            <p>Escolha uma unidade onde a queixa se repete. Em quais restaurantes a equipe tenta pagar? Quais abrem no horário do turno? Comparamos esses locais com a rede informada pela operadora. Uma rede grande no município pode oferecer poucas opções perto da fábrica.</p>
+            <a href="/artigos/beneficio-flexivel-ou-va-vr" className="gb-more">Comparar benefícios flexíveis e VA/VR <LuMoveRight aria-hidden="true" /></a>
+          </details>
+          <details>
+            <summary>Como comparar propostas com preços diferentes? <LuPlus aria-hidden="true" /></summary>
+            <p>Imagine que uma proposta inclua dependentes e a outra mostre apenas o valor dos titulares. Primeiro, refazemos a comparação para o mesmo grupo. Depois, destacamos o que muda para a empresa e para o colaborador, como despesas por utilização e hospitais disponíveis em cada região.</p>
+          </details>
+          <details>
+            <summary>E se o problema estiver na folha de pagamento? <LuPlus aria-hidden="true" /></summary>
+            <p>Se um desconto continua depois da exclusão de um dependente, vale comparar a data do pedido, a confirmação da operadora e o fechamento da folha. Essa sequência ajuda o RH a identificar em que ponto o cadastro deixou de acompanhar a mudança.</p>
+            <a href="/diagnostico-folha" className="gb-more">Conhecer o diagnóstico de folha <LuMoveRight aria-hidden="true" /></a>
+          </details>
+          <details>
+            <summary>Como saber se a mudança funcionou? <LuPlus aria-hidden="true" /></summary>
+            <p>Retome o problema que motivou a decisão. Se eram atrasos nas inclusões, compare quantos pedidos ficaram pendentes e quanto tempo levaram antes e depois da mudança. No primeiro fechamento, o RH também pode conferir se os valores cobrados correspondem às pessoas incluídas.</p>
+          </details>
+        </div>
+      </section>
       <section className="gb-wrap mp-start">
         <div>
           <p className="gb-label">Diagnóstico gratuito</p>

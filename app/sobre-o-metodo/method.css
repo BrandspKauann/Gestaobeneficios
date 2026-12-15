@@ -256,3 +256,39 @@
   .mp-stage [open] + figure { animation: mp-reveal .36s ease-out }
   @keyframes mp-reveal { from { opacity: .25 } to { opacity: 1 } }
 }
+
+.mp-questions {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(32px, 7vw, 118px);
+  border-bottom: 1px solid var(--mp-line);
+}
+.mp-questions img {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  margin-top: 26px;
+  border-radius: 16px;
+}
+.mp-questions details { border-bottom: 1px solid var(--mp-line) }
+.mp-questions details:first-child { border-top: 1px solid var(--mp-line) }
+.mp-questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  padding-block: 1.22em;
+  font-size: clamp(17px, 1.3vw, 23px);
+  font-weight: 640;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  cursor: pointer;
+}
+.mp-questions summary::-webkit-details-marker { display: none }
+.mp-questions summary svg { flex: none; color: var(--mp-gold); font-size: 1.2em }
+.mp-questions [open] summary svg { transform: rotate(45deg) }
+.mp-questions details p { line-height: 1.65; color: #38564e; font-size: clamp(16px, 1.1vw, 20px); margin-bottom: 1.25em }
+.mp-questions .gb-more { margin: 0 0 1.4em }
+@media (max-width: 860px) {
+  .mp-questions { grid-template-columns: 100% }
+}
