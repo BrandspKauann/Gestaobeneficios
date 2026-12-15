@@ -34,5 +34,6 @@ export async function submitLeadForm(formId: PublicFormId, submissionId: string,
     body: JSON.stringify({ formId, submissionId, fields }),
   });
   const receipt: { accepted?: boolean } | null = await response.json().catch(() => null);
-  if (!response.ok || receipt?.accepted !== true) throw new Error("Lead receipt not confirmed");
+  if (!response.ok || receipt?.accepted !== true) { globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'error' })); throw new Error("Lead receipt not confirmed"); }
+  globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'ok' }));
 }

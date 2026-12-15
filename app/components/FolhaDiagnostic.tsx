@@ -92,6 +92,7 @@ export function FolhaDiagnostic() {
       return;
     }
     setError("");
+    globalThis.dispatchEvent?.(new Event('hirayama:step'));
     emitEvent("diagnostico_step_complete", { form_id: "diagnostico_folha", step_id: key, step_index: step + 1 });
     setStep((current) => Math.min(current + 1, totalSteps - 1));
   }
@@ -128,6 +129,7 @@ export function FolhaDiagnostic() {
       if (!response.ok || receipt?.ok !== true || receipt?.hubSaved !== true) throw new Error("request_failed");
       emitEvent("diagnostico_step_complete", { form_id: "diagnostico_folha", step_id: "contact", step_index: totalSteps });
       emitEvent("diagnostic_complete", { form_id: "diagnostico_folha" });
+      globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'ok' }));
       emitEvent("generate_lead", { form_id: "diagnostico_folha", form_name: "Diagnóstico de folha" });
       setDone(true);
     } catch {

@@ -46,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={`${inter.variable} ${lora.variable}`}>
         {children}
+        <script defer src="/behavior-v1.js" />
         <Analytics />
       </body>
     </html>

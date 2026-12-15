@@ -43,6 +43,7 @@ export function DiagnosticTool() {
   }, [answers]);
 
   function update<K extends keyof Answers>(key: K, value: Answers[K]) {
+    globalThis.dispatchEvent?.(new Event('hirayama:step'));
     setAnswers((current) => ({ ...current, [key]: value }));
   }
 
