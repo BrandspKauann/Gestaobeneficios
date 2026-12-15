@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Lora } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/lora";
+import "@fontsource-variable/lora/wght-italic.css";
 import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./sections.css";
+import "./library.css";
+import "./diagnostics.css";
+import "./home.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const lora = Lora({ variable: "--font-lora", subsets: ["latin"] });
 const googleAnalyticsId = "G-2KSF7X3CDQ";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,7 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
       </head>
-      <body className={`${inter.variable} ${lora.variable}`}>
+      <body>
         {children}
         <script defer src="/behavior-v1.js" />
         <Analytics />

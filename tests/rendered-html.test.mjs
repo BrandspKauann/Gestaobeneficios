@@ -27,8 +27,8 @@ test("revised renewal and RH guides keep their URLs and render unique SEO, narra
   const sitemapResponse = await render("/sitemap.xml");
   const sitemap = await sitemapResponse.text();
   for (const [slug, title] of [
-    ["checklist-renovacao-beneficios", "Renovação de benefícios: o que revisar antes de assinar"],
-    ["governanca-beneficios-cfo-rh", "Gestão de benefícios no RH: como decidir com o financeiro"],
+    ["checklist-renovacao-beneficios", "Checklist para renovar contratos de benefícios"],
+    ["governanca-beneficios-cfo-rh", "Benefícios corporativos: como RH e CFO avaliam propostas"],
   ]) {
     const response = await render(`/artigos/${slug}`);
     assert.equal(response.status, 200);
@@ -37,7 +37,9 @@ test("revised renewal and RH guides keep their URLs and render unique SEO, narra
     assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1);
     assert.ok(html.includes(`href="https://www.gestaobeneficios.com.br/artigos/${slug}"`));
     assert.ok(html.includes('"@type":"BlogPosting"'));
-    assert.ok(html.includes(`"dateModified":"${slug === 'checklist-renovacao-beneficios' ? '2026-11-21' : '2026-11-13'}"`));
+    const date = html.match(/<time dateTime="(\d{4}-\d{2}-\d{2})"/i)?.[1];
+    assert.ok(date && date >= "2026-12-14");
+    assert.ok(html.includes(`"dateModified":"${date}"`));
     assert.ok(html.includes('href="/diagnostico"'));
     assert.ok(html.includes('orcamento-beneficios-2027-reajuste-crescimento-equipe'));
     assert.ok(!html.includes("Quando o tema é"), "Targeted guidance must replace the former generic body");
@@ -49,9 +51,9 @@ test("server-renders the diagnostic-first homepage", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Gestão de benefícios com profundidade/);
-  assert.match(html, /Solicitar diagnóstico de perfil/);
-  assert.match(html, /Gestão de Benefícios Corporativos \| Consultoria estratégica/);
+  assert.match(html, /Os benefícios<br\s*\/?>fazem diferença/);
+  assert.match(html, /Solicitar diagnóstico gratuito/);
+  assert.match(html, /Consultoria em benefícios corporativos para RH e financeiro/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/);
   assert.doesNotMatch(html, /↗|→|↑|←/);
   assert.doesNotMatch(html, /↻|≠|⌁/);
@@ -71,9 +73,9 @@ test("server-renders the diagnostic-first homepage", async () => {
   assert.match(html, /by Hirayama/);
   assert.match(html, /<strong>Gestão<\/strong> de Benefícios/);
   assert.doesNotMatch(html, /Gestão Benefícios|gestão<\/strong>benefícios/);
-  assert.match(html, /rel="icon" href="\/favicon\.ico\?[^\"]+"/);
-  assert.match(html, /rel="icon" href="\/icon\.png\?[^\"]+"/);
-  assert.match(html, /rel="apple-touch-icon" href="\/apple-icon\.png\?[^\"]+"/);
+  assert.match(html, /rel="icon" href="\/favicon\.ico\?[^"]+"/);
+  assert.match(html, /rel="icon" href="\/icon\.png\?[^"]+"/);
+  assert.match(html, /rel="apple-touch-icon" href="\/apple-icon\.png\?[^"]+"/);
   assert.match(html, /site\.webmanifest/);
   assert.match(html, /googletagmanager\.com\/gtag\/js\?id=G-2KSF7X3CDQ/);
   assert.match(html, /gtag\('config', 'G-2KSF7X3CDQ'\)/);
@@ -135,9 +137,9 @@ test("renders the targeted benefits comparison with unique SEO and a specialized
   assert.equal((html.match(/<title>/g) ?? []).length, 1);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
   assert.equal((html.match(/name="description"/g) ?? []).length, 1);
-  assert.match(html, /<title>Benefícios flexíveis ou VA\/VR\? Compare antes de decidir<\/title>/);
+  assert.match(html, /<title>VA e VR ou benefícios flexíveis\? Guia de escolha para o RH<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/www.gestaobeneficios.com.br\/artigos\/beneficio-flexivel-ou-va-vr"/);
-  assert.match(html, /Compare benefícios flexíveis e VA\/VR pelo perfil dos colaboradores/);
+  assert.match(html, /Compare hábitos de consumo, aceitação e controle de categorias/);
   assert.match(html, /<th scope="row">Implantação e suporte<\/th>/);
   assert.match(html, /https:\/\/www.consultoriavr.com.br\/#diagnostico/);
   assert.doesNotMatch(html, /name="robots" content="noindex/);
@@ -236,4 +238,22 @@ test("connects every lead form to the private Hub", async () => {
   assert.match(folhaApi, /receiptStatus: true/);
   assert.match(folhaApi, /\.\.\.submission\.answers/);
   assert.doesNotMatch(source, /formspree\.io|mbdppnkr|FOLHA_FORMSPREE_ENDPOINT/);
+});
+
+test("home and library preserve image navigation and the full article catalog", async () => {
+  const home = await (await render("/")).text();
+  for (const image of ["bem-estar","juridico","financeiro","integrada"]) {
+    assert.ok(home.includes(`/images/home/${image}.webp`));
+    for (const size of ["","-sm"]) {
+      const bytes = await readFile(new URL(`../public/images/home/${image}${size}.webp`, import.meta.url));
+      assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    }
+  }
+  assert.equal((home.match(/<h1[ >]/g) ?? []).length, 1);
+  assert.match(home, /Pausar rotação/);
+  const library = await (await render("/artigos")).text();
+  const sitemap = await (await render("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/www\.gestaobeneficios\.com\.br(\/artigos\/[^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.ok(paths.length >= 30);
+  for (const link of paths) assert.ok(library.includes(`href="${link}"`), link);
 });

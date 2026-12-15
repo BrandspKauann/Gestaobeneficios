@@ -1,3 +1,5 @@
+import { FiArrowRight, FiCheck, FiPlus } from "react-icons/fi";
+import { DiagnosisBanner } from "../categorias/SectionBlocks";
 import { categories, type Category } from "../lib/category-data";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -23,131 +25,149 @@ export function CategoryTemplate({ category }: { category: Category }) {
   };
   const relatedCategories = categories.filter((item) => item.slug !== category.slug);
 
+  const scenes = [
+    "beneficios-admissao-colaborador-primeiro-dia", "recadastramento-pat-novembro-2026-rh-contabilidade",
+    "orcamento-beneficios-2027-reajuste-crescimento-equipe", "retorno-bancario-folha-pagamento-conferencia",
+  ];
   return (
     <main>
       <SiteHeader />
-      <section className="inner-hero category-hero">
-        <div className="inner-hero-copy">
-          <nav className="category-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><a href="/categorias">Categorias</a><span>/</span><b>{category.title}</b></nav>
-          <p className="eyebrow"><span /> Categoria {category.index}</p>
-          <h1>{category.headline}</h1>
-          <p>{category.description}</p>
-          <div className="article-meta"><span>GUIA PRÁTICO</span><span>CRITÉRIOS DE COMPRA</span><span>ANÁLISE INDEPENDENTE</span></div>
-          <a className="button" href="/diagnostico">Avaliar esta solução para minha empresa</a>
-        </div>
-        <div className="category-visual-stack">
-          <figure className="category-hero-image"><img src={category.image} alt={category.imageAlt} /></figure>
-          <aside className="myth-card">
-            <span>MITO DE MERCADO</span>
-            <blockquote>“{category.myth}”</blockquote>
-            <p>{category.shift}</p>
-          </aside>
-        </div>
-      </section>
-
-      <nav className="article-index" aria-label="Nesta análise">
-        <span>NESTA ANÁLISE</span>
-        <a href="#entenda">Entenda a categoria</a>
-        <a href="#sinais">Sinais</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#criterios">Critérios</a>
-        <a href="#roteiro">Roteiro de auditoria</a>
-        <a href="#duvidas">Dúvidas</a>
-      </nav>
-
-      <article className="category-article">
-      <section className="article-overview content-section" id="entenda">
-        <div className="article-body">
-          <p className="kicker">ENTENDA A CATEGORIA</p>
-          <h2>O que é {category.title.toLocaleLowerCase("pt-BR")} — e qual decisão está por trás desse nome.</h2>
-          {category.summary.slice(0, 1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <p className="article-disclaimer">{category.disclaimer}</p>
-        </div>
-        <aside className="takeaway-card">
-          <span>EM POUCAS LINHAS</span>
-          <h3>O que o RH precisa guardar</h3>
-          <ol>{category.takeaways.map((takeaway, index) => <li key={takeaway}><b>0{index + 1}</b><p>{takeaway}</p></li>)}</ol>
-        </aside>
-      </section>
-
-      <section className="decision-question">
-        <span>A PERGUNTA QUE MUDA A DECISÃO</span>
-        <h2>{category.question}</h2>
-      </section>
-
-      <section className="content-section" id="sinais">
-        <div className="section-heading">
-          <p className="kicker">SINAIS PARA INVESTIGAR</p>
-          <h2>Veja se esta frente pode gerar valor agora.</h2>
-          <p>Três sinais ajudam a identificar se esta categoria merece entrar no seu plano de ação — e qual resultado ela precisa entregar.</p>
-        </div>
-        <div className="three-grid">
-          {category.signs.map((sign, index) => (
-            <article className="info-card" key={sign.title}>
-              <span>0{index + 1}</span><h3>{sign.title}</h3><p>{sign.text}</p>
-            </article>
+      <div className="gbx">
+        <section className="gbx-wrap gbx-guide">
+          <nav aria-label="Navegação estrutural">
+            {[["/", "Início"], ["/categorias", "Categorias"]].map(([href, title]) => (
+            <a key={href} href={href}>{title}<span aria-hidden="true"> /</span></a>
           ))}
-        </div>
-      </section>
+          <b aria-current="page">{category.shortTitle}</b>
+          </nav>
+          <div className="gbx-split">
+            <div>
+              <p className="gbx-label">{`${category.title} para empresas`}</p>
+              <h1>{category.headline}</h1>
+              <p className="gbx-lead">{category.description}</p>
+              <a className="gbx-button" href="/diagnostico">Avaliar esta solução para minha empresa <FiArrowRight aria-hidden="true" /></a>
+            </div>
+            <div className="gbx-photo"><img src={category.image} alt={category.imageAlt} fetchPriority="high" /></div>
+          </div>
+        </section>
+        <div id="gb-permission" />
 
-      <section className="how-section" id="como-funciona">
-        <div className="section-heading light-heading">
-          <p className="kicker">COMO FUNCIONA NA PRÁTICA</p>
-          <h2>Da oportunidade a uma operação que entrega valor.</h2>
-          <p>Uma implantação consistente separa problema, desenho e acompanhamento para transformar contratação em resultado percebido.</p>
-        </div>
-        <div className="how-grid">
-          {category.howItWorks.map((step, index) => <article key={step.title}><span>0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}
-        </div>
-      </section>
+        <nav className="gbx-jumps" aria-label="Nesta análise">
+          <div className="gbx-wrap">
+            <a href="#entenda">Entenda a categoria</a>
+            <a href="#sinais">Sinais</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#criterios">Critérios</a>
+            <a href="#roteiro">Roteiro de auditoria</a>
+            <a href="#duvidas">Dúvidas</a>
+          </div>
+        </nav>
 
-      <section className="criteria-section content-section" id="criterios">
-        <div className="section-heading split-heading">
-          <div><p className="kicker">CRITÉRIOS DE DECISÃO</p><h2>Compare o que realmente afeta os custos, o uso e os resultados.</h2></div>
-          <p>Use as mesmas perguntas com todos os fornecedores para revelar custos escondidos e tornar as diferenças realmente comparáveis.</p>
-        </div>
-        <div className="criteria-table" role="table" aria-label={`Critérios para avaliar ${category.title}`}>
-          <div className="criteria-row criteria-head" role="row"><span role="columnheader">Dimensão</span><span role="columnheader">Pergunta de auditoria</span><span role="columnheader">Evidências a solicitar</span></div>
-          {category.criteria.slice(0, 4).map((criterion) => <div className="criteria-row" role="row" key={criterion.dimension}><b role="cell">{criterion.dimension}</b><p role="cell">{criterion.question}</p><small role="cell">{criterion.evidence}</small></div>)}
-        </div>
-      </section>
+        <article>
+          <section className="gbx-wrap gbx-split gbx-pad gbx-overview" id="entenda">
+            <div>
+              <p className="gbx-label">ENTENDA A CATEGORIA</p>
+              <h2>O que é {category.title.toLocaleLowerCase("pt-BR")}?</h2>
+              <p>{category.summary[0]}</p>
+              <p className="gbx-note">{category.disclaimer}</p>
+            </div>
+            <aside className="gbx-callout">
+              <h3>O que o RH precisa guardar</h3>
+              <ul>{category.takeaways.map((takeaway) => <li key={takeaway}><FiCheck aria-hidden="true" />{takeaway}</li>)}</ul>
+            </aside>
+          </section>
 
-      <section className="audit-playbook content-section" id="roteiro">
-        <div className="audit-checklist">
-          <p className="kicker">ROTEIRO DE AUDITORIA</p>
-          <h2>Quatro verificações para investir com mais segurança.</h2>
-          <ol>{category.checklist.slice(0, 4).map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol>
-        </div>
-        <aside className="metrics-panel">
-          <p className="kicker">INDICADORES PARA ACOMPANHAR</p>
-          <h3>Contratar é só o começo. O valor precisa aparecer.</h3>
-          <div>{category.metrics.slice(0, 3).map((metric) => <article key={metric.label}><b>{metric.label}</b><p>{metric.text}</p></article>)}</div>
-        </aside>
-      </section>
+          <section className="gbx-signs" id="sinais">
+            <div className="gbx-wrap gbx-pad">
+              <p className="gbx-label">Sinais para investigar</p>
+              <h2>{category.question}</h2>
+              <div className="gbx-signal-grid">
+                {category.signs.map((sign, index) => (
+                  <div key={sign.title}><span>0{index + 1}</span><h3>{sign.title}</h3><p>{sign.text}</p></div>
+                ))}
+              </div>
+            </div>
+          </section>
 
-      <section className="faq-section" id="duvidas">
-        <div className="section-heading">
-          <p className="kicker">DÚVIDAS COMUNS</p><h2>Decida com mais segurança.</h2>
-        </div>
-        <div className="faq-list">
-          {category.faqs.map((faq) => (
-            <details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>
-          ))}
-        </div>
-      </section>
-      </article>
+          <section className="gbx-wrap gbx-pad" id="como-funciona">
+            <div className="gbx-split gbx-process">
+              <div>
+                <p className="gbx-label">COMO FUNCIONA NA PRÁTICA</p>
+                <h2>Da escolha ao acompanhamento</h2>
+                <ol className="gbx-list">
+                  {category.howItWorks.map((step, index) => (
+                    <li key={step.title}><span>0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
+                  ))}
+                </ol>
+              </div>
+              <div className="gbx-photo"><img src={`/images/editorial/${scenes[Number(category.index) - 1]}.webp`} alt="" loading="lazy" /></div>
+            </div>
+            <aside className="gbx-myth">
+              <div><p className="gbx-label">Mito de mercado</p><blockquote>“{category.myth}”</blockquote></div>
+              <p>{category.shift}</p>
+            </aside>
+          </section>
 
-      <section className="related-section content-section">
-        <div className="section-heading"><p className="kicker">COMPARE OUTRAS FRENTES</p><h2>Encontre a melhor combinação para o seu plano de ação.</h2></div>
-        <div className="related-grid">{relatedCategories.map((item) => <a href={`/categorias/${item.slug}`} key={item.slug}><img src={item.image} alt={item.imageAlt} /><div><span>{item.index}</span><h3>{item.title}</h3><b>Ler análise</b></div></a>)}</div>
-      </section>
+          <section className="gbx-matrix" id="criterios">
+            <div className="gbx-wrap gbx-pad">
+              <p className="gbx-label">CRITÉRIOS DE DECISÃO</p>
+              <h2>Como comparar propostas?</h2>
+              <p className="gbx-lead">Leve as mesmas perguntas a cada fornecedor. Peça exemplos que permitam conferir o custo, o uso e a qualidade do atendimento.</p>
+              <table aria-label={`Critérios para avaliar ${category.title}`}>
+                <thead><tr><th scope="col">Dimensão</th><th scope="col">Pergunta de auditoria</th><th scope="col">Evidências a solicitar</th></tr></thead>
+                <tbody>{category.criteria.slice(0, 4).map((criterion) => (
+                  <tr key={criterion.dimension}>
+                    <th scope="row">{criterion.dimension}</th>
+                    <td>{criterion.question}</td>
+                    <td><span>Evidências a solicitar</span>{criterion.evidence}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </section>
 
-      <section className="inline-cta">
-        <p className="eyebrow"><span /> Diagnóstico gratuito</p>
-        <h2>Veja se esta categoria deve entrar no seu plano de ação.</h2>
-        <p>Em menos de três minutos, cruze porte, dispersão e rotina para descobrir onde agir primeiro.</p>
-        <a className="button" href="/diagnostico">Avaliar minha empresa agora</a>
-      </section>
+          <section className="gbx-wrap gbx-split gbx-pad gbx-audit" id="roteiro">
+            <div>
+              <p className="gbx-label">ROTEIRO DE AUDITORIA</p>
+              <h2>Antes de contratar</h2>
+              <ol className="gbx-list">{category.checklist.slice(0, 4).map((item, index) => <li key={item}><span>0{index + 1}</span><p>{item}</p></li>)}</ol>
+            </div>
+            <aside className="gbx-callout">
+              <p className="gbx-label">Indicadores</p>
+              <h3>Depois de contratar</h3>
+              {category.metrics.slice(0, 3).map((metric) => <div key={metric.label}><strong>{metric.label}</strong><p>{metric.text}</p></div>)}
+            </aside>
+          </section>
+
+          <section className="gbx-wrap gbx-pad gbx-faq" id="duvidas">
+            <div>
+              <p className="gbx-label">Dúvidas comuns</p><h2>{category.shortTitle}</h2>
+            </div>
+            <div>
+              {category.faqs.map((faq) => (
+                <details key={faq.question}><summary>{faq.question}<FiPlus aria-hidden="true" /></summary><p>{faq.answer}</p></details>
+              ))}
+            </div>
+          </section>
+        </article>
+
+        <section className="gbx-wrap gbx-related gbx-pad">
+          <p className="gbx-label">Compare outras frentes</p>
+          <h2>Explore outras categorias</h2>
+          <div className="gbx-signal-grid">
+            {relatedCategories.map((item) => (
+              <a href={`/categorias/${item.slug}`} key={item.slug}>
+                <div className="gbx-photo"><img src={item.image} alt={item.imageAlt} loading="lazy" /></div>
+                <h3>{item.shortTitle}<FiArrowRight aria-hidden="true" /></h3>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <DiagnosisBanner intro="Em menos de três minutos, cruze porte, dispersão e rotina para descobrir onde agir primeiro.">
+          Veja se esta categoria deve entrar no seu plano de ação.
+        </DiagnosisBanner>
+      </div>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />

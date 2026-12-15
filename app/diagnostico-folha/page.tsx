@@ -77,40 +77,47 @@ export default function DiagnosticoFolhaPage() {
   };
 
   return (
-    <main className="folha-page">
+    <>
       <SiteHeader />
+      <main className="folha-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="folha-hero">
+        <img className="diagnosis-cover" src="/images/editorial/retorno-bancario-folha-pagamento-conferencia.webp" width={1440} height={810} fetchPriority="high" alt="Duas profissionais conferem a folha no computador" />
         <div className="folha-hero-copy">
           <p className="folha-kicker">Diagnóstico independente da folha</p>
-          <h1>Vale trocar o banco da folha?</h1>
+          <h1>Vale trocar o banco <em>da folha?</em></h1>
           <p className="folha-hero-lead">Diagnóstico sobre onde seus colaboradores recebem o salário, e se vale a pena mudar ou ficar onde está.</p>
           <div className="folha-hero-actions">
             <a className="button folha-primary-button" href="#iniciar-diagnostico" data-folha-start="hero">Fazer o diagnóstico</a>
             <span>4 minutos. Sem custo. Uma das respostas possíveis é: fique onde está.</span>
           </div>
         </div>
-        <aside className="folha-hero-panel" aria-label="Resumo do diagnóstico">
-          <div className="folha-panel-top"><span>LEITURA INDEPENDENTE</span><b>Gratuito</b></div>
+      </section>
+      <div id="gb-permission" />
+      <div className="diagnosis-summary">
+        <aside className="folha-hero-panel" aria-label="Resumo do diagnóstico gratuito e independente">
           <p>Uma decisão sobre valor, operação e pessoas.</p>
           <div className="folha-hero-metrics">
             <article><strong>13</strong><span>perguntas objetivas</span></article>
             <article><strong>4 min</strong><span>tempo estimado</span></article>
-            <article><strong>2 dias</strong><span>para a devolutiva</span></article>
+            <article><strong>2 dias</strong><span>úteis para a devolutiva</span></article>
           </div>
           <div className="folha-panel-proof"><FaCheck aria-hidden="true" /><span>Contato somente depois das perguntas</span></div>
         </aside>
-      </section>
+      </div>
 
-      <section className="folha-final">
-        <div className="folha-final-heading"><p className="folha-kicker">Comece agora</p><h2>Leva 4 minutos. A decisão continua sendo sua.</h2><p>Responda no seu ritmo. Seus dados de contato aparecem somente no final.</p></div>
+      <section className="diagnosis-start" aria-label="Questionário da folha">
         <FolhaDiagnostic />
       </section>
 
       <section className="folha-section folha-problem">
-        <div className="folha-inner">
-          <div className="folha-section-heading"><p className="folha-kicker">O problema</p><h2>Uma decisão grande, quase sempre tomada no automático.</h2></div>
+        <div className="folha-inner diagnosis-problems">
+          <div className="folha-section-heading">
+            <p className="folha-kicker">O problema</p>
+            <h2>Uma decisão grande, quase sempre tomada no automático.</h2>
+            <img className="diagnosis-photo" src="/images/editorial/pagamento-folha-grupo-empresarial-lotes-por-cnpj.webp" width={1440} height={810} loading="lazy" alt="Profissional compara relatórios de pagamento no escritório" />
+          </div>
           <div className="folha-problem-grid">
             {problems.map(({ Icon, title, text }, index) => <article key={title}><div><Icon aria-hidden="true" /><span>0{index + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}
           </div>
@@ -128,8 +135,8 @@ export default function DiagnosticoFolhaPage() {
 
       <section className="folha-section folha-results">
         <div className="folha-inner">
-          <div className="folha-section-heading"><p className="folha-kicker">Três resultados possíveis</p><h2>O diagnóstico não parte da ideia de que mudar é sempre melhor.</h2></div>
-          <div className="folha-results-grid">
+          <div className="folha-section-heading"><p className="folha-kicker">Quanto vale a folha da sua empresa?</p><h2>O diagnóstico não parte da ideia de que mudar é sempre melhor.</h2></div>
+          <div className="folha-results-grid" role="group" aria-label="Três resultados possíveis">
             {results.map((item) => <article key={item.title}><span>{item.label}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
           </div>
         </div>
@@ -138,6 +145,7 @@ export default function DiagnosticoFolhaPage() {
       <section className="folha-section folha-criteria">
         <div className="folha-inner">
           <div className="folha-section-heading folha-criteria-heading"><div><p className="folha-kicker">O que avaliamos</p><h2>O que importa antes de decidir onde seus colaboradores recebem o salário.</h2></div><p>Valor financeiro sozinho não basta. A decisão precisa funcionar para a empresa, para o RH e para quem recebe.</p></div>
+          <img className="diagnosis-photo" src="/images/editorial/orcamento-beneficios-2027-reajuste-crescimento-equipe.webp" width={1440} height={810} alt="Análise de custos da empresa sobre a mesa de trabalho" loading="lazy" />
           <div className="folha-criteria-grid">
             {criteria.map(({ Icon, title, text }, index) => <article key={title}><div><Icon aria-hidden="true" /><span>0{index + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}
           </div>
@@ -169,7 +177,8 @@ export default function DiagnosticoFolhaPage() {
         <div className="folha-final-heading"><p className="folha-kicker">Comece agora</p><h2>Leva 4 minutos. A decisão continua sendo sua.</h2><p>Responda no seu ritmo. Seus dados de contato aparecem somente no final.</p><a className="button folha-secondary-button" href="#iniciar-diagnostico" data-folha-start="final">Começar o diagnóstico</a></div>
       </section>
 
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

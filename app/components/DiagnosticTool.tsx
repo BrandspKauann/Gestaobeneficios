@@ -69,10 +69,13 @@ export function DiagnosticTool() {
   return (
     <section className="diagnostic-tool">
       <div className="tool-head">
-        <div><span>DIAGNÓSTICO DE ENTRADA</span><h2>{step < 3 ? "Descubra seu potencial de melhoria em menos de 3 minutos." : "Seu resultado inicial está pronto."}</h2></div>
+        <div>
+          <span>{["Estrutura da empresa", "Processos e prioridades", "Resultado"][step - 1]}</span>
+          <h2>{step === 1 ? "Descubra quanto sua gestão de benefícios pode estar custando." : step === 2 ? "Descubra seu potencial de melhoria em menos de 3 minutos." : "Seu resultado inicial está pronto."}</h2>
+        </div>
         <div className="step-status"><b>0{step}</b><span>/ 03</span></div>
       </div>
-      <div className="progress-line"><i style={{ width: `${step * 33.333}%` }} /></div>
+      <div className="progress-line" role="progressbar" aria-label="Etapa do diagnóstico" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step}><i style={{ width: `${step * 33.333}%` }} /></div>
 
       {step === 1 && <div className="tool-grid">
         <div className="question-block">
@@ -123,7 +126,7 @@ export function DiagnosticTool() {
           <article><span>ROTINA OPERACIONAL</span><strong>{result.monthlyHours}h</strong><p>estimadas por mês</p></article>
           <article><span>CUSTO OCULTO</span><strong>{result.hiddenCost.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}</strong><p>estimativa mensal</p></article>
           <article><span>RISCO DE DIVERGÊNCIA</span><strong>{result.risk}%</strong><p>exposição estimada</p></article>
-          <article className="priority-card"><span>PRÓXIMO PASSO RECOMENDADO</span><strong>{result.route.label}</strong><p>{result.route.note}</p><a href={result.route.href} target={answers.pain === "cards" ? "_blank" : undefined}>Ver como melhorar esta frente</a></article>
+          <article className="priority-card"><span>PRÓXIMO PASSO RECOMENDADO</span><strong>{result.route.label}</strong><p>{result.route.note}</p><a href={result.route.href} rel="noreferrer" target={answers.pain === "cards" ? "_blank" : undefined}>Ver como melhorar esta frente</a></article>
         </div>
         <div className="assumptions"><b>Premissas visíveis</b><p>4,33 semanas/mês · custo-hora de RH de R$ 72 · risco ponderado por fornecedores, nível de integração e frequência de ajustes. Ajuste estas premissas em uma conversa de diagnóstico.</p></div>
         <div className="lead-panel">
@@ -162,5 +165,5 @@ export function DiagnosticTool() {
 }
 
 function Choice({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
-  return <button type="button" className={`choice ${active ? "active" : ""}`} onClick={onClick}><span>{active ? "✓" : ""}</span>{label}</button>;
+  return <button type="button" aria-pressed={active} className={`choice ${active ? "active" : ""}`} onClick={onClick}><span>{active ? "✓" : ""}</span>{label}</button>;
 }

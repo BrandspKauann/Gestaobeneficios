@@ -6,7 +6,7 @@ export function validCorporateEmail(value: string) {
 }
 
 export function validCnpj(value: string) {
-  const cnpj = value.toUpperCase().replace(/[.\/\-\s]/g, '');
+  const cnpj = value.toUpperCase().replace(/[./\s-]/g, '');
   if (!/^[A-Z0-9]{12}\d{2}$/.test(cnpj) || /^(.)\1{13}$/.test(cnpj)) return false;
   const digit = (base: string) => {
     let weight = 2;

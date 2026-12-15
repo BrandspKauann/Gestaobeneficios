@@ -1,65 +1,108 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Vinext requires document navigation across these routes. */
+import { LuArrowUpRight, LuMoveRight, LuPlus } from "react-icons/lu";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
+import { HomeCover } from "./components/HomeCover";
+import { Priority } from "./components/Priority";
 import { categories } from "./lib/category-data";
+import { articleBySlug } from "./lib/article-data";
+import { preview } from "./artigos/editorial";
+
+const questions = [
+  ["A rede atende onde a equipe mora?", "Confira a disponibilidade de atendimento perto das unidades e o que dificulta o uso no dia a dia."],
+  ["A quem recorrer quando surge uma dúvida?", "Veja como avaliar os canais de orientação, os assuntos atendidos e a privacidade do colaborador."],
+  ["O custo fica claro para quem usa?", "Entenda quais condições e limites conferir antes de apresentar uma solução à equipe."],
+  ["O fechamento depende de várias planilhas?", "Veja como conferir as movimentações entre o cadastro do RH, os fornecedores e a folha."],
+];
+
+const picks = [
+  "calendario-beneficios-2027-creditos-conferencias-renovacoes",
+  "beneficios-admissao-colaborador-primeiro-dia",
+  "beneficio-flexivel-ou-va-vr",
+  "orcamento-beneficios-2027-reajuste-crescimento-equipe",
+].map(slug => preview(articleBySlug(slug)!));
+
+const answers = [
+  ["O que preciso ter em mãos para começar?", "Uma estimativa do tamanho da equipe, do número de fornecedores e das horas que o RH dedica às conferências. Você pode começar sem enviar contratos ou dados dos colaboradores."],
+  ["O que vou receber no diagnóstico gratuito?", "Você vê na tela uma estimativa das horas de trabalho, dos custos da operação e do risco de divergências. O resultado indica qual assunto investigar primeiro com a sua equipe."],
+  ["Preciso trocar os fornecedores que já tenho?", "Você pode manter os contratos atuais. Às vezes, a prioridade é corrigir um cadastro, ajustar o calendário de movimentações ou explicar melhor como usar um benefício."],
+  ["E se a principal dificuldade estiver na folha?", "Há uma análise específica para o pagamento de folha. Ela considera o fluxo de arquivos, as conferências e o atendimento à equipe, com espaço para explicar a realidade da empresa."],
+];
 
 export default function Home() {
-  return (
-    <main>
-      <SiteHeader />
-      <section className="hero">
-        <div className="hero-glow hero-glow-one" /><div className="hero-glow hero-glow-two" />
-        <div className="hero-copy">
-          <p className="eyebrow"><span /> CONSULTORIA PARA RH E FINANCEIRO</p>
-          <h1>Benefícios corporativos. <em>O que vale manter?</em></h1>
-          <p className="hero-lead">Revise custos, adesão e atendimento dos benefícios da sua empresa. Faça um diagnóstico gratuito e descubra por onde começar a revisão.</p>
-          <div className="hero-actions"><a className="button" href="/diagnostico">Solicitar diagnóstico de perfil</a><a className="text-link" href="/sobre-o-metodo"><i>▶</i> Ver como funciona</a></div>
-          <div className="hero-proof"><span className="mini-seal">H</span><p><strong>Resultado inicial em menos de 3 minutos</strong><br />Experiência Hirayama: relacionamento com mais de 124 CNPJs. Escuta, análise e acompanhamento para decisões empresariais. Diagnóstico inicial sem custo.</p></div>
-        </div>
-        <div className="hero-visual" aria-label="Exemplo de diagnóstico de gestão de benefícios">
-          <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
-          <div className="diagnostic-card">
-            <div className="card-topline"><span>DIAGNÓSTICO OPERACIONAL</span><b>AO VIVO</b></div>
-            <div className="score-row"><div><strong>42</strong><span>/100</span></div><p>Nível de<br /><b>dispersão alto</b></p></div>
-            <div className="score-track"><i /></div>
-            <div className="metric-grid"><div><span>FORNECEDORES</span><strong>7</strong><small>3 acima do ideal</small></div><div><span>HORAS / MÊS</span><strong>32h</strong><small>Rotina manual do RH</small></div><div><span>RISCO DE ERRO</span><strong className="amber">18%</strong><small>Folha e conciliação</small></div><div><span>CUSTO OCULTO</span><strong>R$ 4,8k</strong><small>Estimativa mensal</small></div></div>
-            <div className="card-insight"><span>◆</span><p><b>Primeiro insight</b>Centralizar a gestão pode devolver 21 horas por mês ao seu RH.</p></div>
+  return <>
+    <div className="gb-overlay"><SiteHeader /></div>
+    <main className="gb-home">
+      <HomeCover />
+      <div id="gb-permission" />
+      <Priority items={categories.map((c, i) => ({
+        name: c.shortTitle, href: "/categorias/" + c.slug, photo: c.image, alt: c.imageAlt,
+        question: questions[i][0], detail: questions[i][1],
+      }))} />
+
+      <section className="gb-wash">
+        <div className="gb-wrap gb-method">
+          <div className="gb-pair">
+            <img loading="lazy" src="/images/equipe-rh-operacao-beneficios-ai.webp" alt="Equipe de RH reunida para revisar a operação de benefícios" />
+            <img loading="lazy" src="/images/editorial/orcamento-beneficios-2027-reajuste-crescimento-equipe.webp" alt="Conferência do orçamento na mesa de trabalho" />
           </div>
-          <div className="floating-note"><span>✓</span><p><b>Diagnóstico independente</b>Sem indicação antes da análise</p></div>
+          <div>
+            <p className="gb-label">Nosso método</p>
+            <h2>Antes de renovar,<br /><em>olhe para o uso.</em></h2>
+            <p className="gb-sub">Imagine que a empresa paga por uma rede ampla, mas a equipe de uma filial precisa viajar para conseguir atendimento. O valor da fatura, sozinho, esconde esse problema.</p>
+            <p className="gb-sub">Na Hirayama, cruzamos o que está no contrato com os pedidos que chegam ao RH. Assim, você pode decidir o que manter, renegociar ou mudar.</p>
+            <a className="gb-more" href="/sobre-o-metodo">Conheça o método <LuMoveRight /></a>
+          </div>
         </div>
       </section>
 
-      <section className="category-strip" aria-label="Categorias analisadas"><p>ONDE SUA EMPRESA PODE GANHAR</p><div className="category-list">{categories.map((category) => <a key={category.slug} href={`/categorias/${category.slug}`}><span>{category.index}</span>{category.shortTitle}<b>Ver</b></a>)}</div></section>
-
-      <section className="problem-section content-section">
-        <div className="section-heading split-heading"><div><p className="kicker">O PREÇO DO RETRABALHO</p><h2>Sua empresa pode estar pagando duas vezes pelos mesmos benefícios.</h2></div><p>Uma vez no contrato. Outra em horas de RH, correções e processos que não conversam.</p></div>
-        <figure className="audit-people-image">
-          <img src="/images/equipe-rh-operacao-beneficios-ai.webp" alt="Equipe de RH analisando a operação de benefícios em conjunto" />
-          <figcaption><span>VISÃO OPERACIONAL</span>Veja onde tempo, dinheiro e segurança se perdem.</figcaption>
-        </figure>
-        <div className="audit-grid">
-          <article><span>01</span><h3>Horas que não voltam</h3><p>Cadastros repetidos, portais diferentes e conferências que recomeçam todos os meses.</p></article>
-          <article><span>02</span><h3>Erros que custam caro</h3><p>Dados desencontrados entre fornecedor, elegibilidade e folha viram correções depois do fechamento.</p></article>
-          <article><span>03</span><h3>Benefícios sem valor percebido</h3><p>Mais itens no pacote não geram resultado quando o colaborador não entende ou não consegue usar.</p></article>
+      <section className="gb-wrap gb-reading">
+        <div className="gb-reading-head">
+          <div><p className="gb-label">Biblioteca</p><h2>Guias para quem <em>decide.</em></h2></div>
+          <a className="gb-more" href="/artigos">Ver todos os artigos <LuMoveRight /></a>
+        </div>
+        <div className="gb-guides">
+          {picks.map(({ image, slug, title, topic }) => <a href={`/artigos/${slug}`} key={slug}>
+            <img loading="lazy" src={image} alt="" />
+            <div><span>{topic}</span><h3>{title}</h3></div>
+            <LuArrowUpRight aria-hidden />
+          </a>)}
         </div>
       </section>
 
-      <section className="method-band">
-        <div className="method-copy"><p className="kicker">DA DOR AO PLANO DE AÇÃO</p><h2>Descubra onde agir antes de investir em mais uma solução.</h2><p>Em três movimentos, analisamos a rotina do RH e identificamos uma prioridade clara e mensurável, pronta para orientar a decisão.</p><a className="text-link dark-link" href="/sobre-o-metodo">Ver o método completo</a></div>
-        <div className="method-steps"><article><span>1</span><div><h3>Mapear</h3><p>Encontre gargalos em fornecedores, fluxos, regras e integrações.</p></div></article><article><span>2</span><div><h3>Mensurar</h3><p>Veja o impacto em horas, custo oculto, risco e valor percebido.</p></div></article><article><span>3</span><div><h3>Priorizar</h3><p>Saia com a frente que pode gerar mais resultado agora.</p></div></article></div>
+      <section className="gb-pay">
+        <img loading="lazy" alt="" src="/images/pagamento-folha-rh.webp" />
+        <div className="gb-wrap">
+          <p className="gb-label">Pagamento de folha</p>
+          <h2>Quando um ajuste vira<br />parte da <em>rotina.</em></h2>
+          <p className="gb-sub">Se todo mês o RH corrige o mesmo desconto, vale seguir o caminho da informação. Descubra onde a divergência começa.</p>
+          <a className="gb-action" href="/pagamento-de-folha">Conhecer a análise da folha <LuMoveRight /></a>
+        </div>
       </section>
 
-      <section className="category-showcase content-section">
-        <div className="section-heading"><p className="kicker">QUATRO CAMINHOS PARA GERAR MAIS VALOR</p><h2>Encontre a prioridade que pode melhorar seu resultado agora.</h2><p>Compare cada frente pela dor que resolve, pelo impacto esperado e pela capacidade real de implantação.</p></div>
-        <div className="showcase-grid">{categories.map((category) => <a key={category.slug} href={`/categorias/${category.slug}`} className="showcase-card"><img src={category.image} alt={category.imageAlt} /><span>{category.index}</span><h3>{category.title}</h3><p>{category.description}</p><b>Explorar categoria</b></a>)}</div>
+      <section className="gb-wrap gb-faq">
+        <div>
+          <p className="gb-label">Dúvidas frequentes</p>
+          <h2>Antes de <em>começar.</em></h2>
+          <div className="gb-person">
+            <img loading="lazy" src="/images/ewerton-hirayama.jpg" alt="Ewerton Hirayama" />
+            <div><strong>Ewerton Hirayama</strong><span>Consultor de benefícios corporativos</span>
+              <a className="gb-more" target="_blank" rel="noreferrer" href="https://wa.link/3gwhbl">Conversar no WhatsApp <LuArrowUpRight /></a>
+            </div>
+          </div>
+        </div>
+        <div>{answers.map(([q, answer], i) => <details key={q}>
+          <summary>{q} <LuPlus aria-hidden /></summary>
+          <p>{answer}</p>
+          {i === 3 && <a className="gb-more" href="/diagnostico-folha">Avaliar a folha <LuMoveRight /></a>}
+        </details>)}</div>
       </section>
 
-      <section className="home-diagnostic">
-        <div><p className="eyebrow"><span /> Diagnóstico gratuito e imediato</p><h2>Veja quanto tempo e dinheiro sua operação pode estar perdendo.</h2><p>Responda seis perguntas e receba uma estimativa inicial com os números que ajudam o RH a embasar a próxima decisão.</p><ul><li>Custo oculto estimado</li><li>Risco de divergência</li><li>Próximo passo recomendado</li></ul><a className="button" href="/diagnostico">Calcular meu resultado agora</a></div>
-        <aside><span className="mini-label">EXEMPLO DE RESULTADO</span><div className="big-score"><strong>42</strong><span>/100</span></div><p>Seu RH pode estar dedicando <b>32 horas por mês</b> a uma rotina que deveria estar integrada.</p><div className="mini-bars"><i style={{width:"74%"}}/><i style={{width:"58%"}}/><i style={{width:"86%"}}/></div><small>As estimativas mudam conforme suas respostas.</small></aside>
-      </section>
-
-      <section className="closing-section"><p className="kicker">COMECE SEM COMPROMISSO</p><h2>Pare de investir em benefícios sem saber onde está o problema.</h2><a className="button" href="/diagnostico">Solicitar diagnóstico de perfil</a></section>
-      <SiteFooter />
+      <section className="gb-end"><div className="gb-wrap">
+        <h2>Por onde começar a <em>revisão?</em></h2>
+        <a className="gb-action" href="/diagnostico">Solicitar diagnóstico gratuito <LuMoveRight /></a>
+      </div></section>
     </main>
-  );
+    <SiteFooter />
+  </>;
 }

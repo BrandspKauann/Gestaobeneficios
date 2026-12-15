@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-lora: "Lora Variable", Georgia, serif;
+  --font-inter: "Inter Variable", Arial, sans-serif;
   --teal: #103f3b;
   --teal-deep: #0a302e;
   --teal-light: #3ccbb6;

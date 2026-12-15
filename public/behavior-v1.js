@@ -15,15 +15,34 @@
     p {margin:6px 0 12px} strong {font-size:15px}
     div {display:flex;gap:10px}button {font:600 13px system-ui;flex:1;border:1px solid #315971;color:#123750;background:white;border-radius:8px;cursor:pointer;padding:10px}
     button:hover {background:#edf5f9} .pref {width:100%;border:0;text-decoration:underline;font:12px system-ui;color:#455e6b;background:#f3f6f7;border-radius:0}
+    :host {font-family:Inter,system-ui,sans-serif;color:#103f3b}
+    section {background:#fffdf8;color:#103f3b;border-color:#103f3b26}
+    button {background:#fffdf8;border-color:#103f3b6e;color:#103f3b}
+    button:hover {background:#f4efe4}
+    .pref {background:#0a302e;color:#f4efe4}
     [hidden]{display:none}
     @media(max-width:550px){section{font-size:12px;bottom:9px;left:9px;width:calc(100vw - 18px);padding:12px 15px}}
+    section.inline {position:static;display:grid;align-items:center;column-gap:4vw;width:auto;grid-template-columns:1fr minmax(205px,20%);padding:19px max(5.8vw,calc((100vw - 1536px)/2));background:#f4efe4;box-shadow:none;border-radius:0;border:0}
+    :host(.before-tool) section.inline {padding-bottom:76px}
+    .inline p {margin:3px 0 0;max-width:100ch}
+    .inline div {grid-column:2;grid-row:1/3}
+    section.inline[hidden]{display:none}
+    @media(max-width:760px){section.inline{display:block;padding:18px 5.6vw}.inline div{margin-top:12px}}
   `
   const section=document.createElement('section')
   section.setAttribute('aria-label','Análise de navegação')
   section.innerHTML='<strong>Podemos analisar sua navegação?</strong><p>Com sua permissão, a Hirayama reproduz cliques, movimentos, rolagem e etapas do formulário por até 14 dias para melhorar o site. Não gravamos o que você digita. Altere sua escolha no rodapé.</p><div><button>Recusar</button><button>Permitir</button></div>'
   const pref=document.createElement('button')
   pref.className='pref';pref.textContent='Preferências de análise de navegação'
-  ui.append(style,section,pref)
+  const slot=document.getElementById('gb-permission')
+  if (slot) {
+    // Keep first-visit controls clear of the carousel and the main action.
+    if(slot.closest('.benefits-diagnostic'))slot.classList.add('before-tool')
+    const banner=slot.attachShadow({mode:'open'})
+    section.className='inline'
+    banner.append(style.cloneNode(true),section)
+  } else ui.append(section)
+  ui.append(style,pref)
   document.body.append(container)
   const read=()=>{try{return localStorage.getItem(choice)}catch{return null}}
   let stop
@@ -31,12 +50,12 @@
     stop?.();stop=null
     section.hidden=consent==='yes'||consent==='no'
     if(consent==='yes')stop=start()
-    else try{sessionStorage.removeItem(key)}catch{}
+    else try{sessionStorage.removeItem(key)}catch{ /* Storage may be disabled. */ }
   }
-  pref.onclick=()=>{section.hidden=false;section.querySelector('button').focus()}
+  pref.onclick=()=>{section.className='';ui.append(section);section.hidden=false;section.querySelector('button').focus()}
   section.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
     const state=i?'yes':'no'
-    try{localStorage.setItem(choice,state)}catch{}
+    try{localStorage.setItem(choice,state)}catch{ /* Storage may be disabled. */ }
     configure(state)
   })
   addEventListener('storage',e=>{if(e.key===choice)configure(read())})
@@ -47,7 +66,7 @@
     let sid=crypto.randomUUID(),visit,begin,seq,events=[],path,mode,formStarted,entered,lastMouse=0,lastScroll=0,lastClick=-10000,shapeAt=-10000
     try{const previous=JSON.parse(sessionStorage.getItem(key))
       if(previous && Date.now()-previous.at<1800000)sid=previous.sid
-    }catch{}
+    }catch{ /* Storage may be disabled. */ }
     const origin=()=>{
       try{
         if(new URLSearchParams(location.search).has('utm_source'))return 'Campanha'
@@ -68,7 +87,7 @@
       if(!path||!events.length||seq>=120)return
       const payload=JSON.stringify({path,visit,sid,source,seq:seq++,events})
       events=[]
-      try{sessionStorage.setItem(key,JSON.stringify({sid,at:Date.now()}))}catch{}
+      try{sessionStorage.setItem(key,JSON.stringify({sid,at:Date.now()}))}catch{ /* Storage may be disabled. */ }
       fetch(endpoint,{method:'POST',body:payload,credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',signal:controller.signal}).catch(()=>{})
     }
     function reset(){

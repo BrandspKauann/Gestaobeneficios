@@ -28,6 +28,10 @@ export type ArticleGuide = {
   image?: string;
   imageAlt?: string;
   sections: GuideSection[];
+  openingTitle?: string;
+  intro?: string[];
+  sources?: { label: string; url: string }[];
+  related?: { label: string; url: string }[];
   relatedSlugs: string[];
   cta: { title: string; text: string; label: string; href: string };
 };
