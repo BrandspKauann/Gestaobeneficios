@@ -2,17 +2,17 @@ import type { ArticleGuide } from "./article-guides";
 export const weeklyGuides: ArticleGuide[] = [
   {
     "slug": "recadastramento-pat-novembro-2026-rh-contabilidade",
-    "title": "Recadastramento no PAT: organize RH e contabilidade antes de 9 de novembro",
-    "description": "O prazo do recadastramento no PAT termina em 9 de novembro de 2026. Entenda como organizar responsáveis, conferir o cadastro e guardar a comprovação.",
+    "title": "PAT em novembro de 2026: como revisar o recadastramento",
+    "description": "Retome as conferências de novembro com a contabilidade e identifique os registros que o RH precisa localizar.",
     "category": "Governança",
     "imageAlt": "Profissionais de RH e contabilidade conferindo documentos em escritório; imagem ilustrativa gerada por IA",
     "sections": [
       {
         "id": "secao-1",
-        "title": "O prazo tem dono dentro da sua empresa?",
+        "title": "Quem guardou o comprovante de novembro?",
         "paragraphs": [
           "Uma obrigação pode ser conhecida por todos e, ainda assim, ficar sem responsável. O RH imagina que a contabilidade já concluiu a atualização; a contabilidade espera uma confirmação de quem administra o benefício. Quando chega a pergunta sobre o comprovante, o trabalho precisa começar de novo.",
-          "O Ministério do Trabalho e Emprego informou que os participantes registrados no Programa de Alimentação do Trabalhador devem recadastrar integralmente seus dados no novo sistema até 9 de novembro de 2026. A comunicação inclui empresas beneficiárias, fornecedoras, facilitadoras e nutricionistas e prevê exclusão automática do cadastro para quem não cumprir a obrigação. A referência é a Portaria MTE nº 1.599/2026.",
+          "Em setembro de 2026, o Ministério do Trabalho e Emprego informou que o prazo para o recadastramento dos participantes do PAT terminaria em 9 de novembro. A data já passou. Para conferir a situação da empresa, consulte o registro atual no sistema oficial e compare com o comprovante guardado pela equipe.",
           "Para a empresa que concede o benefício, a primeira providência é objetiva: confirmar se o procedimento aplicável ao seu cadastro foi concluído e onde está a comprovação. Este artigo trata da organização dessa entrega. A orientação oficial do MTE e a conferência do enquadramento com os responsáveis técnicos continuam sendo a referência para executar o recadastramento."
         ],
         "sources": [
@@ -41,7 +41,7 @@ export const weeklyGuides: ArticleGuide[] = [
         "paragraphs": [
           "Segundo o comunicado do MTE, o novo sistema fica em novopat.trabalho.gov.br e utiliza autenticação pelo gov.br. Acesse o ambiente a partir das orientações oficiais e confirme a representação adequada da empresa. Não compartilhe senha ou código de autenticação em grupos para acelerar uma tarefa que envolve cadastro institucional.",
           "Quando um escritório contábil participa do processo, combine o canal para trocar documentos e registrar pendências. Se faltar uma informação, descreva qual campo ou documento precisa ser conferido, sem enviar bases completas de colaboradores por conveniência. A colaboração entre áreas funciona melhor quando cada solicitação explica sua finalidade.",
-          "Evite também seguir um link de recadastramento recebido em mensagem sem verificar a origem. O prazo próximo pode aumentar a pressa e diminuir a atenção. Confirmar o endereço no portal do Ministério é uma etapa curta que ajuda a impedir que a necessidade legítima de atualização seja usada para pedir acessos indevidos."
+          "Evite também seguir um link de recadastramento recebido em mensagem sem verificar a origem. A pressa para resolver uma pendência pode diminuir a atenção. Confirmar o endereço no portal do Ministério é uma etapa curta que ajuda a impedir que a necessidade legítima de atualização seja usada para pedir acessos indevidos."
         ],
         "sources": [
           {
@@ -69,7 +69,7 @@ export const weeklyGuides: ArticleGuide[] = [
         "paragraphs": [
           "Depois desta entrega, inclua a revisão cadastral no calendário de benefícios junto dos vencimentos contratuais e das mudanças de responsáveis. O objetivo é reduzir a chance de repetir a mesma corrida na próxima atualização. A empresa deve conseguir localizar o cadastro, identificar quem acompanha o assunto e saber quando a situação foi conferida.",
           "Também vale registrar qual informação precisou ser buscada fora da área. Se toda revisão depende de recuperar mensagens antigas, o processo está apoiado na memória das pessoas. Centralizar documentos e responsabilidades não exige tornar o arquivo acessível a todos: exige garantir acesso às pessoas certas e uma forma de continuidade.",
-          "O recadastramento não substitui a revisão de contratos, a política de elegibilidade ou a experiência dos colaboradores. Ele é uma entrega específica dentro da gestão. Ao separá-la das demais, RH e financeiro conseguem resolver o prazo imediato sem confundir regularidade cadastral com qualidade de toda a operação."
+          "O recadastramento não substitui a revisão de contratos, a política de elegibilidade ou a experiência dos colaboradores. Ele é uma entrega específica dentro da gestão. Ao separá-la das demais, RH e financeiro conseguem rever a entrega de novembro sem confundir regularidade cadastral com qualidade de toda a operação."
         ]
       }
     ],

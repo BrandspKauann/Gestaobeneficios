@@ -12,7 +12,7 @@ export const weeklyGuides20261104: ArticleGuide[] = [
         "title": "O orçamento começa com uma pergunta melhor",
         "paragraphs": [
           "O valor total dos benefícios aumentou. Isso significa que os contratos ficaram mais caros? Talvez, mas a conclusão não pode vir antes da análise. A equipe pode ter crescido, mais dependentes podem ter sido incluídos ou uma unidade pode ter passado a receber um benefício que antes não existia. Misturar tudo em uma porcentagem esconde a decisão que o RH e o financeiro precisam tomar.",
-          "Novembro é uma oportunidade para preparar o próximo exercício sem transformar uma estimativa em promessa. O orçamento de 2027 pode trabalhar com cenários e informações documentadas, deixando explícito o que já está contratado e o que ainda depende de negociação. Não é necessário adivinhar o reajuste futuro para construir uma base útil."
+          "O orçamento de 2027 pode trabalhar com cenários e informações documentadas, deixando explícito o que já está contratado e o que ainda depende de negociação. Não é necessário adivinhar o reajuste futuro para construir uma base útil."
         ]
       },
       {

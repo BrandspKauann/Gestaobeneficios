@@ -1,0 +1,356 @@
+{
+  "sinistralidade-plano-saude-empresa": {
+    "lead": "Um erro de cinco pontos percentuais na véspera da renovação muda a conversa entre o RH e a diretoria.",
+    "intro": "Na reunião de orçamento de uma empresa fictícia, a gerente financeira apresenta 85% de sinistralidade para o semestre. Na tela da analista de benefícios aparecem 90%. As duas receberam os mesmos números da operadora. A diferença está em ==quanto cada trimestre pesa na conta==.",
+    "quote": "Para fechar o semestre, some os valores em reais antes de dividir.",
+    "sections": [
+      {
+        "id": "conta",
+        "title": "De onde saíram os 85%?",
+        "paragraphs": [
+          "De janeiro a março, o relatório mostra R$ 70 mil em despesas assistenciais para R$ 100 mil de receita. De abril a junho, as despesas chegam a R$ 200 mil e a receita também. A gerente calculou a média simples dos índices de 70% e 100%. Chegou aos 85% que levou para a reunião.",
+          "A ANS define a sinistralidade como a relação entre as despesas assistenciais e a receita que a operadora recebe pelas mensalidades do plano. Na simulação, a analista dividiu os R$ 270 mil de despesas pelos R$ 300 mil de receita do semestre. **A cada R$ 100 de receita, R$ 90 corresponderam a despesas assistenciais.** O trimestre com índice mais alto respondeu por dois terços da receita."
+        ]
+      },
+      {
+        "id": "grupo",
+        "title": "Em abril, uma filial entrou no plano",
+        "paragraphs": [
+          "A gerente quer entender por que as despesas quase triplicaram. O RH abre o histórico de movimentações. Em abril, a empresa incorporou uma filial e o número de pessoas cobertas passou de 100 para 200, incluindo dependentes. Ninguém entrou ou saiu nos demais meses da simulação.",
+          "Para separar o efeito do crescimento, divida a despesa de cada trimestre pela soma das pessoas cobertas em cada mês. No primeiro, são R$ 70 mil divididos por 300. No segundo, R$ 200 mil divididos por 600. **O gasto médio mensal por pessoa passou de R$ 233,33 para R$ 333,33.** Se houver entradas e saídas durante o trimestre, peça a contagem de cada mês à operadora.",
+          "Agora existe uma diferença a investigar mesmo depois de considerar o tamanho da equipe. A entrada da filial também mudou a composição do grupo. Atribuir a alta a uma mudança de hábito dos antigos beneficiários seria um salto."
+        ]
+      },
+      {
+        "id": "periodo",
+        "title": "A conta de junho inclui atendimentos de março?",
+        "paragraphs": [
+          "Peça à operadora que explique em que momento uma despesa entra no relatório. Se a referência for o mês de processamento da conta, um lote recebido em junho pode reunir atendimentos anteriores à chegada da filial.",
+          "Procure a distribuição mensal dos valores por grandes categorias, como consultas e internações. Se uma delas concentrar a alta, peça a quantidade de eventos e o custo médio segundo o mesmo critério nos dois períodos. Isso ajuda a distinguir atendimentos mais caros de atendimentos mais frequentes. Mantenha os dados agregados e evite recortes que permitam reconhecer pessoas."
+        ]
+      },
+      {
+        "id": "renovacao",
+        "title": "O que levar para a negociação",
+        "paragraphs": [
+          "A gerente corrige o percentual no material da diretoria e mantém em aberto a previsão de reajuste. **O índice de 90% descreve o semestre.** Para avaliar a proposta de renovação, ela precisa conferir a cláusula de reajuste, o período previsto no contrato e a memória de cálculo da operadora.",
+          "A ANS distingue os contratos coletivos com 30 ou mais beneficiários, como o do exemplo, dos menores, em geral agrupados para reajuste. Antes de levar sua próxima projeção ao financeiro, abra o documento da operadora e tente reproduzir a conta com os valores de origem. Leve à reunião a primeira linha que a equipe ainda não consegue explicar."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Pedido de esclarecimento à operadora",
+      "body": [
+        "Estamos conferindo o relatório de [período] do contrato [referência]. Poderiam informar os valores mensais de receita, despesas assistenciais e beneficiários considerados, com o critério usado para atribuir as despesas a cada mês?",
+        "Em [mês], houve [mudança no grupo]. Como essa alteração entrou no cálculo? Pedimos também o detalhamento agregado da variação em [categoria], sem dados individuais, e a indicação do período usado na proposta de reajuste."
+      ]
+    },
+    "related": [
+      "reajuste-plano-saude-empresarial",
+      "orcamento-beneficios-2027-reajuste-crescimento-equipe",
+      "checklist-renovacao-beneficios"
+    ],
+    "sources": [
+      {
+        "label": "ANS · Sinistralidade, RN 630/2025, item 1.7.2",
+        "href": "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2025/res_0630_23_05_2025_rep.html"
+      },
+      {
+        "label": "ANS · Reajuste anual de planos coletivos",
+        "href": "https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos"
+      }
+    ]
+  },
+  "rede-credenciada-plano-saude": {
+    "lead": "Duas unidades do mesmo hospital oferecem serviços diferentes, e a dúvida de uma família muda a maneira de comparar os planos.",
+    "intro": "“A pediatria continua no hospital perto da fábrica?” No exemplo fictício, o RH acaba de receber a proposta de renovação com uma nova opção de plano. A busca pelo nome do hospital traz dois resultados. ==Só uma das unidades tem pronto atendimento infantil.==",
+    "quote": "A pergunta decisiva é curta. Em qual endereço meu filho será atendido por este plano?",
+    "sections": [
+      {
+        "id": "endereco",
+        "title": "O hospital tem dois endereços",
+        "paragraphs": [
+          "A unidade do Centro atende crianças no pronto-socorro. A da avenida ao lado da fábrica oferece consultas pediátricas agendadas. O resumo comercial da proposta inclui o nome do hospital e a palavra “pediatria”. Quem lê depressa pode imaginar que os dois endereços servem para a mesma situação.",
+          "A analista anota a pergunta por inteiro. O produto oferecido dá acesso ao pronto atendimento pediátrico da unidade do Centro? A resposta ajuda a entender o que muda para as famílias. Ainda falta descobrir se existe outra opção mais próxima de casa."
+        ]
+      },
+      {
+        "id": "mapa",
+        "title": "Na saída do turno, o trajeto muda",
+        "paragraphs": [
+          "Sobre o mapa da cidade, o RH marca a fábrica e os bairros onde se concentra a equipe. Boa parte do turno da tarde mora do outro lado do rio. Para essas famílias, a unidade do Centro fica no caminho do trabalho. No sábado à noite, a viagem começa em outro lugar.",
+          "Faça esse exercício com dados agrupados por região, sem endereços residenciais individuais. Escolha situações que representem demandas distintas da equipe. Para uma coleta de sangue antes do expediente, por exemplo, o horário de abertura do laboratório pode mudar inteiramente a comparação.",
+          "Defina o que a empresa considera uma alternativa viável. Se o critério for acesso por transporte público no início da manhã, registre a origem aproximada e o horário que orientaram a consulta. Guarde esse critério para avaliar todas as propostas."
+        ]
+      },
+      {
+        "id": "produto",
+        "title": "Qual plano aparece no guia?",
+        "paragraphs": [
+          "Localize na proposta o **nome completo e o número de registro do produto na ANS** e peça à operadora o guia correspondente. Repita a mesma pesquisa no plano atual. Compare município, endereço da unidade, serviço, faixa etária atendida e horário. Confira também a abrangência geográfica e as condições de cobertura nos documentos de cada plano.",
+          "Na simulação, a recepção do hospital informa que aceita a operadora, mas pede o nome da categoria. Com o produto identificado, surge uma divergência entre a recepção e o guia. A analista guarda a consulta com a data e pede uma posição por escrito à operadora. Enquanto aguarda, marca o serviço como **pendente de confirmação**.",
+          "Vale registrar esse resultado ao lado do preço da proposta. Se a manutenção daquele atendimento for uma condição para a escolha, a diretoria precisa saber o que ainda está em aberto antes de votar a troca."
+        ]
+      },
+      {
+        "id": "orientacao",
+        "title": "A resposta que volta para as famílias",
+        "paragraphs": [
+          "Na empresa do exemplo, a operadora confirma o pronto atendimento infantil no Centro para o produto oferecido. O RH divulga o endereço e explica que a unidade da fábrica recebe consultas agendadas. Inclui o caminho para consultar a rede atualizada, pois a verificação retrata a data da pesquisa.",
+          "Para consultas e exames cobertos, a ANS esclarece que os prazos de atendimento se aplicam a uma opção apta a atender pelo plano, sem assegurar o prestador de preferência. Se houver dificuldade de agendamento dentro do prazo, a orientação é solicitar alternativa à operadora e guardar data e protocolo.",
+          "Antes de enviar o comunicado, peça a alguém de outro turno que localize o serviço usando apenas as instruções do RH. Em qual das duas unidades essa pessoa chegaria?"
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Consulta sobre uma unidade específica",
+      "body": [
+        "A proposta indica o produto [nome e registro] e o guia consultado em [data] lista [prestador e endereço]. Essa unidade atende [serviço] para [faixa etária] em [horário] pelo produto proposto?",
+        "Encontramos a seguinte divergência entre o guia e a informação da unidade. [Descrever a diferença.] Poderiam confirmar a situação por escrito e indicar outra opção na região de [localidade], com endereço e canal de atendimento?"
+      ]
+    },
+    "related": [
+      "reajuste-plano-saude-empresarial",
+      "dependentes-plano-empresarial-inclusao-elegibilidade",
+      "comunicacao-beneficios-mudanca"
+    ],
+    "sources": [
+      {
+        "label": "ANS · O que verificar antes de contratar um plano",
+        "href": "https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano/dicas-de-como-escolher-um-plano-de-saude-1/saiba-antes-de-contratar-um-plano"
+      },
+      {
+        "label": "ANS · Prazos e alternativas de atendimento",
+        "href": "https://www.gov.br/ans/pt-br/assuntos/consumidor/prazos-maximos-de-atendimento"
+      }
+    ]
+  },
+  "lgpd-gestao-de-beneficios": {
+    "lead": "Às vésperas das férias, três pedidos em aberto fazem o RH rever dois anos de cadastros compartilhados.",
+    "intro": "Uma analista vai sair de férias. Para passar as pendências à colega, duplica a planilha de inclusões no plano de saúde e filtra as três linhas que precisam de retorno. Neste exemplo fictício, quem abre a cópia consegue desfazer o filtro. ==A lista inteira continua ali.==",
+    "quote": "Se a tarefa cabe em três protocolos, por que compartilhar dois anos de cadastros?",
+    "sections": [
+      {
+        "id": "pendencia",
+        "title": "O que a colega precisa saber na segunda-feira?",
+        "paragraphs": [
+          "Ela vai consultar três protocolos no portal da operadora e avisar o RH se houver documentos pendentes. Para isso, tem acesso individual ao sistema. A planilha que recebeu também guarda números de documentos dos familiares e observações escritas ao longo de dois anos.",
+          "Comece a revisão pelo trabalho que a colega fará. Com uma fila restrita aos pedidos em aberto, ela consegue localizar cada protocolo e devolver a resposta pelo próprio sistema? Se conseguir, o RH já identificou uma cópia que pode deixar de produzir. Até o número do protocolo merece cuidado quando permite identificar alguém."
+        ]
+      },
+      {
+        "id": "campos",
+        "title": "Uma coluna chamada “observações” merece atenção",
+        "paragraphs": [
+          "O formulário pede a relação de parentesco. O campo livre logo abaixo permite que alguém inclua espontaneamente o motivo de uma consulta ou um diagnóstico ao explicar a urgência do pedido. A partir daí, uma informação de saúde pode circular junto com uma pendência cadastral.",
+          "A Lei Geral de Proteção de Dados Pessoais (LGPD) classifica informações de saúde vinculadas a uma pessoa como **dados pessoais sensíveis**. Para esse tipo de dado, o artigo 11 prevê hipóteses específicas de tratamento. Leve a finalidade da coleta e o caminho da informação à equipe de privacidade ou ao jurídico para avaliar o que cabe em cada etapa.",
+          "Na tela de acompanhamento, experimente substituir o campo aberto por estados como “aguarda documento” e “em análise”. Se uma exceção realmente exigir informação adicional, defina com a área responsável o canal adequado e quem poderá consultá-la."
+        ]
+      },
+      {
+        "id": "acesso",
+        "title": "Quem mantém acesso depois das férias?",
+        "paragraphs": [
+          "Abra com a TI a relação de permissões da pasta em que a analista salvou a cópia. Além da destinatária, verifique quem tem acesso por pertencer a um grupo. O guia da ANPD para agentes de pequeno porte orienta a ajustar as permissões à necessidade de cada usuário.",
+          "Se a revisão revelar uma exposição indevida, acione de imediato o canal interno de segurança e privacidade para avaliação. Evite reenviar a planilha para explicar o ocorrido.",
+          "Procure também os destinos do arquivo depois que a operadora responde. O departamento pessoal pode precisar do valor e da competência para a folha. Pergunte qual tarefa justificaria receber junto a documentação de inclusão da família.",
+          "Combine uma data para rever o acesso temporário e encaminhe as cópias existentes para avaliação conforme as regras de guarda e descarte da empresa. A LGPD prevê hipóteses de conservação após o fim do tratamento. Confirme as obrigações aplicáveis antes de eliminar registros."
+        ]
+      },
+      {
+        "id": "retorno",
+        "title": "Como explicar o caminho dos dados a quem pediu a inclusão",
+        "paragraphs": [
+          "Volte ao formulário de entrada. Quem está preenchendo consegue saber para que a empresa usa as informações, com quem as compartilha e como exercer seus direitos? Confira se o aviso de privacidade descreve o percurso que a equipe acabou de verificar.",
+          "Na volta das férias, a analista pode testar o novo procedimento com um cadastro fictício. Peça à colega que resolva uma pendência e à TI que confira o encerramento do acesso temporário. Registre o que precisou de ajuste e a pessoa que vai acompanhar a correção."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Ficha de revisão de uma etapa do cadastro",
+      "body": [
+        "Para concluir [tarefa], a equipe de [área] consulta [campos] em [sistema]. Recebe os dados de [origem] e encaminha [campos necessários] a [destinatário] por [canal]. A finalidade dessa transferência é [finalidade].",
+        "Ficou a dúvida sobre [campo, acesso ou cópia]. [Área responsável] vai verificar a hipótese legal aplicável, as permissões e o prazo de guarda até [data de retorno]. A orientação ao titular está em [local]."
+      ]
+    },
+    "related": [
+      "dependentes-plano-empresarial-inclusao-elegibilidade",
+      "auditoria-beneficios-corporativos",
+      "politica-de-beneficios-clara"
+    ],
+    "sources": [
+      {
+        "label": "Planalto · Lei nº 13.709/2018, texto compilado",
+        "href": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm"
+      },
+      {
+        "label": "ANPD · Segurança da informação para agentes de pequeno porte",
+        "href": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte"
+      }
+    ]
+  },
+  "beneficios-e-retencao": {
+    "lead": "Quando alguém elogia o pacote e pede demissão na mesma semana, vale investigar o que pesou na escolha.",
+    "intro": "“Vou sentir falta do transporte da empresa.” A frase aparece na entrevista de saída de uma supervisora. No campo destinado ao motivo do desligamento, ela marcou “horário de trabalho”. Neste caso fictício, o RH tem uma pista sobre o que ela valorizava. Resta entender ==o que poderia ter feito a supervisora ficar==.",
+    "quote": "A nota que a equipe dá ao transporte diz pouco sobre o peso do ônibus na decisão de ficar.",
+    "sections": [
+      {
+        "id": "escolha",
+        "title": "O que a supervisora comparou ao aceitar a vaga?",
+        "paragraphs": [
+          "O novo emprego termina uma hora mais cedo. A supervisora vai precisar de dois ônibus para chegar em casa, mas ainda chegará a tempo de buscar a filha. Mesmo se a empresa atual oferecesse um trajeto direto até a porta dela, o turno terminaria tarde demais.",
+          "Uma nota alta para o transporte é perfeitamente coerente com o pedido de demissão. Benefícios podem pesar na permanência quando resolvem uma questão importante para a pessoa. Para essa profissional, a hora de saída teve mais peso. Colocar as duas respostas numa única categoria faria o RH perder parte da história."
+        ]
+      },
+      {
+        "id": "entrevistas",
+        "title": "O transporte apareceu espontaneamente nas entrevistas?",
+        "paragraphs": [
+          "Na mesma empresa, seis das dez pessoas que participaram de entrevistas de saída no trimestre mencionaram o transporte. O diretor quer rever as rotas. A analista volta às anotações e descobre que todos receberam uma pergunta específica sobre o ônibus. Quatro elogiaram o serviço e duas relataram dificuldades para voltar para casa.",
+          "Separe **menções, avaliações e motivos de saída**. Registre também quantas pessoas pediram demissão no período e quantas aceitaram conversar. Se houve vinte saídas voluntárias, o RH conhece a versão de metade de quem saiu. A opinião das outras dez pessoas segue desconhecida.",
+          "Na próxima rodada, abra espaço para a pessoa descrever a escolha com as próprias palavras antes de apresentar as opções do formulário."
+        ]
+      },
+      {
+        "id": "turno",
+        "title": "Quem continua na empresa tem outra parte da resposta",
+        "paragraphs": [
+          "As duas críticas vieram do segundo turno. Em uma consulta à equipe atual, o RH pergunta o que aconteceu na última vez em que o expediente se estendeu. Descobre que, em noites de inventário, o ônibus sai antes de a contagem terminar.",
+          "Compare as respostas de quem trabalha nessas noites com as de quem cumpre o horário habitual. Informe quantas pessoas de cada grupo participaram e evite divulgar falas ou recortes que identifiquem alguém. Observe se quem depende do ônibus também conseguiu responder à pesquisa.",
+          "Surge uma alternativa à revisão de todas as rotas. Operações pode testar outro horário de saída nos dias de inventário. Antes de mexer na escala, ouça também quem termina no horário de sempre e teria de esperar pelo ônibus."
+        ]
+      },
+      {
+        "id": "teste",
+        "title": "Como saber se o ajuste merece continuar",
+        "paragraphs": [
+          "Imagine que a empresa consiga reservar uma viagem extra em duas noites de inventário. Combine o que observar. Quantas pessoas precisavam voltar depois da contagem? Quantas conseguiram usar a viagem? Quem ainda precisou procurar outra solução?",
+          "Para acompanhar a retenção, compare os pedidos de demissão do turno em períodos equivalentes, levando em conta o tamanho médio da equipe em cada um. Anote mudanças simultâneas de salário, escala ou liderança que também possam influenciar o resultado.",
+          "Se a viagem resolver a volta para casa, o RH já tem uma razão concreta para discutir sua continuidade. **Atribuir uma queda nas demissões ao ônibus exige mais evidência.** Na próxima reunião, apresente separadamente o que mudou no trajeto e o que se sabe sobre a decisão de ficar."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Perguntas para uma conversa de permanência",
+      "body": [
+        "Quando você pensou no seu futuro aqui nos últimos meses, o que mais pesou na sua decisão? Em que situação isso ficou claro?",
+        "Algum benefício entrou nessa conta? Se entrou, como foi a última vez em que você tentou usá-lo? Que diferença faria mudar esse ponto se as outras condições de trabalho continuassem iguais?"
+      ]
+    },
+    "related": [
+      "indicadores-rh-beneficios",
+      "politica-de-beneficios-clara",
+      "comunicacao-beneficios-mudanca"
+    ],
+    "sources": []
+  },
+  "custo-invisivel-beneficios": {
+    "lead": "Quando a fatura bate com a folha até o último centavo, o custo das correções ainda pode estar fora da conta.",
+    "intro": "Na segunda, o RH de uma empresa fictícia pede ao fornecedor que confira um lançamento da fatura de benefícios. A resposta chega na quinta-feira. A diretoria quer saber quanto custou a correção. ==Das 72 horas até a resposta, quase tudo foi espera.==",
+    "quote": "Dez minutos ao telefone entre duas colegas ocupam vinte minutos de trabalho da equipe.",
+    "sections": [
+      {
+        "id": "tempo",
+        "title": "Três dias até a resposta, vinte minutos de trabalho",
+        "paragraphs": [
+          "Antes de enviar a dúvida, a analista leva oito minutos para localizar uma cobrança que não aparece na folha e explicar a diferença ao fornecedor. Na quinta, ela usa mais sete minutos para conferir a correção e uma colega da folha dedica cinco ao ajuste.",
+          "Esses vinte minutos entram no cálculo do esforço da equipe. Os três dias aparecem no acompanhamento do prazo, que pode ser decisivo se o retorno chegar depois do fechamento. Ao medir o tempo de uma conversa, lembre de considerar a participação de **cada pessoa envolvida**, ainda que a reunião apareça uma só vez no calendário."
+        ]
+      },
+      {
+        "id": "fechamento",
+        "title": "Quanto custou conferir a fatura do mês?",
+        "paragraphs": [
+          "Durante um ciclo completo, a equipe separa as conferências de rotina das correções. O RH gasta oito horas para conferir as faturas e o departamento pessoal, quatro para conciliar os lançamentos. Na simulação, o financeiro adota um custo médio por hora de R$ 60 para o RH e R$ 75 para a folha.",
+          "A rotina soma R$ 480 de um lado e R$ 300 do outro. As divergências consomem outras cinco horas de RH e duas de folha. São mais R$ 300 e R$ 150. Ao todo, a empresa dedicou **19 horas de trabalho interno, avaliadas em R$ 1.230,** à conferência e aos ajustes naquele mês.",
+          "Os R$ 450 das correções já estão incluídos nesse total. O atendimento de admissões, os pedidos de crédito e as demais atividades ficaram fora do recorte. Para estimar o custo de administrar todo o pacote, repita a medição nas outras rotinas, cuidando para contar cada atividade uma única vez."
+        ]
+      },
+      {
+        "id": "origem",
+        "title": "Uma divergência pode gerar quatro mensagens",
+        "paragraphs": [
+          "Se o RH abrir um registro a cada resposta recebida, uma única correção pode parecer quatro problemas. Use uma referência por ocorrência e acumule nela os minutos de cada área. Mantenha o registro de tempo livre de nomes e documentos dos colaboradores.",
+          "Na empresa do exemplo, parte do trabalho se repete porque o fornecedor devolve o arquivo com os lançamentos em ordem diferente da folha. A analista procura cada linha manualmente. Antes de contratar uma ferramenta, ela combina com o fornecedor uma referência comum para localizar o mesmo lançamento nos dois arquivos."
+        ]
+      },
+      {
+        "id": "resultado",
+        "title": "O que muda no orçamento quando sobram duas horas?",
+        "paragraphs": [
+          "Se a nova referência poupar duas horas de RH no mês seguinte, a equipe terá liberado o equivalente a R$ 120 de trabalho, mantido o custo por hora da simulação. Com a mesma equipe e a mesma folha salarial, o desembolso pode continuar igual.",
+          "Para discutir o ganho com a diretoria, indique que atividade passou a caber nessas duas horas. Se a mudança também evitou horas extras, confira o valor efetivamente pago antes e depois com o financeiro e cuide para não contar o mesmo ganho duas vezes.",
+          "No próximo fechamento, compare meses com volumes semelhantes ou calcule os minutos de correção por cem lançamentos. Veja também quantas diferenças ficaram abertas no dia do corte. É uma forma de perceber se parte do trabalho apenas passou para o mês seguinte."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Registro de esforço por ocorrência",
+      "body": [
+        "Na competência [mês], a ocorrência [referência] começou em [data e hora] e terminou em [data e hora]. O RH dedicou [minutos] e a folha, [minutos]. A etapa que precisou ser refeita foi [etapa] por causa de [motivo apurado].",
+        "Para estimar o custo, divida os minutos de cada área por 60 e multiplique pelo custo médio da hora informado pelo financeiro. Some os resultados das áreas. O custo estimado desta ocorrência foi de R$ [valor]."
+      ]
+    },
+    "related": [
+      "auditoria-beneficios-corporativos",
+      "indicadores-rh-beneficios",
+      "governanca-beneficios-cfo-rh"
+    ],
+    "sources": []
+  },
+  "diagnostico-beneficios-sem-fornecedor": {
+    "lead": "Um lote de créditos devolvido por causa de uma única linha dá ao RH um teste para comparar propostas.",
+    "intro": "“Precisamos de um aplicativo melhor.” A frase abre a reunião de compras de uma empresa fictícia. O RH projeta as telas do aplicativo atual. Alguém do financeiro interrompe com uma pergunta. ==O que a equipe tentou fazer e não conseguiu?==",
+    "quote": "Um critério de compra útil permite pedir a dois fornecedores que resolvam o mesmo problema.",
+    "sections": [
+      {
+        "id": "pedido",
+        "title": "O aplicativo entrou na história por último",
+        "paragraphs": [
+          "Na sexta, parte da equipe de uma filial abriu o aplicativo e encontrou o saldo antigo. O RH recebeu dezoito mensagens em uma hora. Na segunda, a direção pediu a Compras que procurasse uma solução com uma tela de saldo mais clara.",
+          "A analista volta ao pedido de crédito. Na quarta-feira, o fornecedor havia devolvido o lote inteiro por causa de um código de unidade inválido em uma linha. O aviso chegou à caixa de uma pessoa em férias. Na sexta, o aplicativo mostrava o saldo que de fato estava disponível.",
+          "A tela poderia melhorar. Ainda assim, se a empresa mudasse apenas a apresentação do saldo, quem perceberia a próxima devolução a tempo de agir?"
+        ]
+      },
+      {
+        "id": "casa",
+        "title": "O que o próprio RH consegue corrigir?",
+        "paragraphs": [
+          "O código antigo veio de uma tabela interna. O departamento pessoal identifica onde ela é mantida e combina a conferência com quem cadastra novas unidades. O RH verifica se o serviço atual permite cadastrar uma pessoa substituta para receber as notificações.",
+          "Guarde na pauta de compras o que ainda depende do serviço contratado. No exemplo, falta saber se é possível localizar o erro, corrigir o pedido e confirmar o processamento antes do corte. Convide o fornecedor atual a demonstrar esse caminho também. Uma configuração já disponível pode mudar a decisão de abrir a cotação."
+        ]
+      },
+      {
+        "id": "prioridade",
+        "title": "O que faria a empresa descartar uma proposta?",
+        "paragraphs": [
+          "Compras quer um painel com gráficos por unidade. A analista prefere um retorno que indique a linha rejeitada. Para decidir o peso de cada pedido, o grupo descreve como trabalharia durante um mês sem aquele recurso.",
+          "Sem o gráfico, a equipe consegue preparar o relatório mensal com uma exportação. Sem localizar a linha rejeitada, pode ter de reconstruir o pedido inteiro com o relógio correndo. O grupo define como indispensável **corrigir o lote a tempo de manter a data de crédito**. O painel fica entre os itens de preferência.",
+          "Essa escolha deixa espaço para soluções diferentes. Um fornecedor pode aceitar só a linha corrigida. Outro pode exigir o reenvio do arquivo inteiro. Neste segundo caso, a empresa quer ver como o sistema trata a versão anterior e como o RH confere que cada crédito entrou uma única vez."
+        ]
+      },
+      {
+        "id": "comparacao",
+        "title": "Até onde o fornecedor conseguiu ir na demonstração?",
+        "paragraphs": [
+          "Na simulação, uma das propostas mostra o alerta de erro em segundos, mas a equipe comercial precisa consultar o suporte sobre o reenvio. Outra exibe o histórico das duas versões, os valores aceitos e a situação final de cada linha. Registre até onde foi possível acompanhar cada uma.",
+          "Na comparação, marque como **demonstrado** o que a equipe conseguiu observar. Marque como pendente o que aguarda resposta e como indisponível o que o fornecedor confirmou que não oferece. Confira ainda se a funcionalidade faz parte do preço e das condições da proposta.",
+          "Antes da próxima reunião, escolha uma reclamação recente e tente redigir o teste em duas frases. Se Compras e RH esperam ver resultados diferentes ao final, a prioridade ainda precisa de uma conversa interna."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Roteiro para enviar a quem vai apresentar a solução",
+      "body": [
+        "Em ambiente de demonstração, use um arquivo fictício com dez lançamentos, um deles com código de unidade inválido. Mostre o aviso recebido pelo responsável e pelo substituto, a identificação da linha e o estado dos outros nove lançamentos.",
+        "Corrija o código e conclua o pedido. Onde conferimos que os dez lançamentos foram aceitos uma única vez? Indique os horários de corte e as condições de processamento aplicáveis à proposta."
+      ]
+    },
+    "related": [
+      "troca-de-fornecedor-beneficios",
+      "beneficios-corporativos-por-onde-comecar",
+      "checklist-renovacao-beneficios"
+    ],
+    "sources": []
+  }
+}

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { categories } from "./lib/category-data";
 import { articles } from "./lib/article-data";
-import { guideBySlug } from "./lib/article-guides";
+import { modifiedOn } from "./lib/article-guides";
 
 const siteUrl = "https://www.gestaobeneficios.com.br";
 
@@ -26,6 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({ url: `${siteUrl}/artigos/${article.slug}`, lastModified: [guideBySlug(article.slug)?.updatedAt || "", "2026-12-14"].sort().at(-1), changeFrequency: "monthly", priority: 0.7 }));
+  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({ url: `${siteUrl}/artigos/${article.slug}`, lastModified: modifiedOn(article.slug), changeFrequency: "monthly", priority: 0.7 }));
   return [...fixedRoutes, ...categoryRoutes, ...articleRoutes];
 }

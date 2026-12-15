@@ -282,3 +282,44 @@ test("renders the RH feature, copyable notice and five sections at its original 
   assert.equal(xml.split("<loc>" + url + "</loc>").length, 2);
   assert.match(xml.split("<loc>" + url + "</loc>")[1].split("</url>")[0], /<lastmod>2026-12-15/);
 });
+
+test("every catalog entry serves a complete, illustrated magazine article", async () => {
+  const xml = await (await render("/sitemap.xml")).text();
+  const pages = Array.from(xml.matchAll(/<loc>(https:\/\/www\.gestaobeneficios\.com\.br(\/artigos\/[^<]+))<\/loc>/g));
+  const photos = new Set();
+  const intros = new Set();
+  assert.ok(pages.length >= 30);
+  for (const [, url, path] of pages) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'), path);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
+    assert.equal((html.match(/<title>/g) || []).length, 1, path);
+    assert.equal((html.match(/name="description"/g) || []).length, 1, path);
+    const body = html.match(/<article class="report[^"]*"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(body, path);
+    for (const marker of ["report-intro","report-line","report-toc","report-sample","report-share","report-promo","<mark>", "<blockquote>"]) {
+      assert.ok(body.includes(marker), path + " " + marker);
+    }
+    assert.doesNotMatch(body, /Quando o tema é|Como avançar sem improviso|==|\*\*/, path);
+    const imgs = [...body.matchAll(/<img\s[^>]*>/g)];
+    assert.ok(imgs.length >= 2, path);
+    for (const [img] of imgs) {
+      assert.match(img, /alt="[^"]+"/, path);
+      const src = img.match(/ src="([^"]+)"/)[1];
+      const asset = await readFile(new URL("../public" + src, import.meta.url));
+      assert.equal(asset.toString("ascii", 8, 12), "WEBP");
+    }
+    const cover = imgs[0][0].match(/ src="([^"]+)"/)[1];
+    assert.ok(!photos.has(cover), "Duplicate article cover " + path);
+    photos.add(cover);
+    intros.add(body.match(/class="report-intro">(.*?)<\/p>/)[1]);
+    const sections = [...body.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(sections.length >= 3, path);
+    assert.equal(new Set(sections).size, sections.length, path);
+    for (const id of sections) assert.ok(body.includes('href="#' + id + '"'), path);
+    assert.equal((html.match(/class="shelf-story"/g) || []).length, 3, path);
+  }
+  assert.equal(intros.size, pages.length);
+});

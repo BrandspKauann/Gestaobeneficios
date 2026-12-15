@@ -48,12 +48,12 @@ export function Library({ articles }: { articles: Preview[] }) {
       </div>}
       <div id="gb-permission" />
       <div className="shelf-grid">
-        {filtered.map(({ title, slug, image, description, category }, index) => {
+        {filtered.map(({ title, slug, image, description, category, focus }, index) => {
           const featured = showHighlight && index === 0;
           return (
             <a key={slug} className={featured ? "shelf-feature" : "shelf-story"} href={`/artigos/${slug}`}>
               <div className="shelf-cover">
-                <img src={image} alt="" width="960" height="540" loading={index === 0 ? "eager" : "lazy"} fetchPriority={featured ? "high" : "auto"} />
+                <img src={image} style={{ objectPosition: focus + "% center" }} alt="" width="960" height="540" loading={index === 0 ? "eager" : "lazy"} fetchPriority={featured ? "high" : "auto"} />
               </div>
               <div className="shelf-copy">
                 <p className="ink-label">{featured && <span>Em destaque</span>}{category}</p>

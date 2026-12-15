@@ -84,7 +84,7 @@ export const weeklyGuides20261118: ArticleGuide[] = [
     "image": "/images/editorial/calendario-beneficios-2027-creditos-conferencias-renovacoes.webp",
     "relatedSlugs": [
       "governanca-beneficios-cfo-rh",
-      "custos-ocultos-beneficios-corporativos",
+      "custo-invisivel-beneficios",
       "checklist-renovacao-beneficios"
     ],
     "cta": {

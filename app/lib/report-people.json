@@ -1,0 +1,380 @@
+{
+  "politica-de-beneficios-clara": {
+    "lead": "Duas pessoas leem a mesma política de reembolso e chegam ao caixa da livraria com ideias bem diferentes sobre o que a empresa vai pagar.",
+    "intro": "Em uma editora fictícia, a ajuda para comprar livros técnicos tem uma condição que passa despercebida. A página do RH diz que as aquisições estão sujeitas à aprovação da liderança. Uma revisora pede autorização antes de pagar. O colega leva a nota ao gestor na manhã seguinte. ==Em que momento a compra precisa ser aprovada?==",
+    "quote": "Na política de reembolso, a ordem dos verbos pode decidir quem paga a conta.",
+    "sections": [
+      {
+        "id": "antes-da-compra",
+        "title": "A palavra que faltava era “antes”",
+        "paragraphs": [
+          "Na versão da política aprovada pela editora, o gestor precisa autorizar a despesa antes da compra. O resumo na intranet perdeu essa palavra. Foi o suficiente para que o colega entendesse que poderia adiantar o dinheiro e pedir o reembolso depois.",
+          "Para resolver o caso, a equipe recupera o texto que estava disponível no dia da compra e encaminha a divergência a quem pode decidir sobre a despesa. Corrigir a página hoje ainda deixa uma pergunta em aberto. Que resposta o funcionário vai receber sobre a nota que já entregou?"
+        ]
+      },
+      {
+        "id": "quem-pode-pedir",
+        "title": "Quem se reconhece na expressão “equipe editorial”?",
+        "paragraphs": [
+          "Numa segunda leitura, surge outra dúvida. Uma designer trabalha todos os dias nos livros, mas está lotada na área de criação. Ela faz parte da equipe editorial para fins de reembolso?",
+          "Peça a quem definiu o benefício que explique como chegaria à resposta. Na editora, o critério aprovado é trabalhar em um título do catálogo, em qualquer departamento. A designer que participa daquela edição pode fazer o pedido. A descrição baseada no nome da área ficaria estreita demais.",
+          "Observe também o que acontece quando alguém troca de projeto ou sai da empresa com um pedido em análise. Se a política ainda não trata dessa situação, leve uma pergunta concreta a quem decide. **Qual data determina quem pode participar?** Guarde a resposta aprovada junto da regra que ela esclarece."
+        ]
+      },
+      {
+        "id": "leitura-no-celular",
+        "title": "O que precisa aparecer na tela da livraria",
+        "paragraphs": [
+          "Imagine a revisora diante da estante, celular na mão. Ela precisa encontrar o limite disponível, abrir o pedido e saber qual resposta autoriza a compra. Organize o texto nessa ordem. Um índice por perguntas permite saltar direto para a etapa em que ela está.",
+          "Na editora, o portal confirma de imediato que recebeu a solicitação. O gestor dá a resposta em outro momento. Use no texto os mesmos nomes que aparecem na tela para que a revisora consiga distinguir **pedido recebido de compra autorizada**.",
+          "O trecho a seguir ilustra como a empresa poderia apresentar esse benefício fictício na intranet. Os critérios e os nomes das telas devem acompanhar a política de cada organização."
+        ]
+      },
+      {
+        "id": "versao-anterior",
+        "title": "Onde a orientação antiga ainda circula",
+        "paragraphs": [
+          "Depois da revisão, procure a expressão “aprovação da liderança” nos materiais que chegam à equipe. O PDF de boas-vindas e a resposta salva no atendimento podem continuar distribuindo a frase antiga. Substitua as cópias por um link para a página atual, com a data de vigência à vista.",
+          "Volte ao colega que já comprou o livro. Combine quem vai comunicar a decisão sobre a nota e quando ele terá retorno. Se houve uma exceção, registre o motivo e o alcance da decisão. Na próxima compra, nem a revisora nem o colega deveriam precisar descobrir o que vale pela experiência do outro."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Trecho de política para adaptar à intranet",
+      "body": [
+        "Posso comprar o livro agora? Se você trabalha em um título do catálogo, consulte seu limite em Desenvolvimento e selecione Solicitar livro. Informe o título, o preço e o projeto em que vai usar a obra.",
+        "Espere o pedido aparecer como Aprovado antes de pagar. Recebido significa que o gestor ainda vai analisar a solicitação. Depois da compra, anexe a nota ao mesmo pedido. Se o projeto mudou, fale com o RH pelo botão Tirar dúvida antes de comprar."
+      ]
+    },
+    "related": [
+      "comunicacao-beneficios-mudanca",
+      "onboarding-beneficios-colaboradores",
+      "reduzir-chamados-rh-beneficios"
+    ]
+  },
+  "auditoria-beneficios-corporativos": {
+    "lead": "Uma cobrança pode fechar no centavo e ainda deixar uma pessoa de fora do benefício.",
+    "intro": "O RH esperava pagar 120 mensalidades pelo convênio com um clube. A fatura chegou com 120, todas pelo valor combinado. Só que uma funcionária da filial tentou reservar a quadra e ouviu que seu nome não constava da relação. Neste fechamento fictício, ==o total certo esconde duas divergências==.",
+    "quote": "O total da fatura responde quanto o clube cobrou. A relação de inscritos mostra por quem a empresa está pagando.",
+    "sections": [
+      {
+        "id": "mes-da-cobranca",
+        "title": "De qual mês são as 120 mensalidades?",
+        "paragraphs": [
+          "A analista começa pelo contrato e pelo detalhamento da cobrança. O clube emitiu a fatura em junho, mas o serviço corresponde a maio. Para esse convênio, as duas partes combinaram usar a relação de inscritos confirmada em 30 de abril para definir as mensalidades de maio.",
+          "Se a analista abrir a lista atual de funcionários, vai encontrar gente que entrou em junho e outras pessoas que saíram em maio. Cada movimento posterior a 30 de abril pode parecer um erro. Ela recupera a versão enviada no fechamento de abril e a confirmação do clube.",
+          "Na sua empresa, procure o documento que define a referência de cada cobrança. Um contrato por vaga reservada pede uma conferência diferente de um contrato por participante inscrito."
+        ]
+      },
+      {
+        "id": "dois-sentidos",
+        "title": "Um código falta, outro sobra",
+        "paragraphs": [
+          "Na simulação, cada inscrição tem um código comum ao RH e ao clube. Antes de comparar os arquivos, a analista verifica se algum código aparece duas vezes no mesmo mês. Como o contrato prevê uma mensalidade por inscrição, uma repetição mereceria investigação.",
+          "Dos 120 códigos confirmados, 119 aparecem na fatura. Falta o 347, justamente o da funcionária que tentou reservar a quadra. Ao inverter a consulta, a analista encontra o 182 entre as cobranças, embora ele esteja fora da relação confirmada.",
+          "Os dois registros têm o mesmo preço. **A cobrança a mais encobriu a inscrição que faltava.** Na planilha de conferência, cada código ganha sua própria linha, com a situação esperada, o que o clube informou e a providência seguinte."
+        ]
+      },
+      {
+        "id": "provas-distintas",
+        "title": "A reserva da quadra e o acerto da fatura",
+        "paragraphs": [
+          "O RH abre uma solicitação para verificar o acesso da inscrição 347. Mesmo que o clube inclua o código no próximo demonstrativo, a funcionária precisa saber se já consegue reservar a quadra de sábado.",
+          "Para o 182, o financeiro recupera a confirmação de cancelamento, confere quando a alteração deveria valer e pergunta ao clube a que se refere o lançamento. Uma cobrança anterior, destacada como ajuste, poderia explicar a linha. Até receber a memória de cálculo, a equipe mantém o item em análise.",
+          "Se a fatura estiver perto do vencimento, sinalize a divergência a quem autoriza o pagamento e consulte o procedimento acordado com o fornecedor. A equipe pode registrar os dois casos no mesmo relatório sem misturar as providências."
+        ]
+      },
+      {
+        "id": "proximo-extrato",
+        "title": "O que procurar na fatura seguinte",
+        "paragraphs": [
+          "Suponha que o clube reconheça a cobrança do 182 e proponha compensá-la no mês seguinte. Guarde a resposta, o valor e a referência em que o ajuste deve aparecer. Quando a nova fatura chegar, localize o crédito e confira se o código deixou de gerar mensalidades.",
+          "Para o 347, peça uma confirmação simples de que a participante já consegue reservar a quadra. Na reunião de fechamento, leve as duas evidências. Se o arquivo recebido pelo clube já estava correto, vale investigar como ele foi importado antes de pedir ao RH que refaça toda a relação."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Registro de duas pendências do fechamento de maio",
+      "body": [
+        "Inscrição 347. Consta na relação confirmada em 30 de abril e ficou fora da cobrança de maio. O RH vai verificar a liberação da reserva com o clube e dar retorno à participante antes de sábado.",
+        "Inscrição 182. Aparece na cobrança de maio e ficou fora da relação confirmada. O financeiro vai conferir a vigência do cancelamento, pedir o detalhamento ao clube e registrar eventual ajuste na fatura correspondente."
+      ]
+    },
+    "related": [
+      "calendario-beneficios-2027-creditos-conferencias-renovacoes",
+      "custo-invisivel-beneficios",
+      "checklist-renovacao-beneficios"
+    ]
+  },
+  "indicadores-rh-beneficios": {
+    "lead": "Para decidir se vale abrir uma turma de inglês à noite, o RH precisa descobrir quem ficou de fora das aulas da tarde.",
+    "intro": "A escola de idiomas comemora 100 matrículas no convênio da empresa. A coordenadora de treinamento vê 60 alunos no relatório de frequência. Na reunião de orçamento, a diretoria pergunta se vale pagar por mais um horário. Os dois números estão corretos. ==Que pergunta cada um deles responde?==",
+    "quote": "Uma matrícula revela interesse. A chamada da turma conta quem conseguiu chegar à aula.",
+    "sections": [
+      {
+        "id": "base-de-calculo",
+        "title": "O grupo que poderia ter se matriculado",
+        "paragraphs": [
+          "Imagine uma fábrica com 240 funcionários. Neste semestre, o curso de inglês está aberto às 160 pessoas das equipes que vão atender um novo cliente. Quando as inscrições encerram, 100 delas estão matriculadas. A adesão é de **62,5% do público elegível**, resultado de 100 dividido por 160.",
+          "Usar os 240 funcionários na conta daria cerca de 42%. Esse percentual mostra o alcance das matrículas na fábrica inteira. Para acompanhar a adesão entre os convidados, a primeira medida é mais útil.",
+          "Registre qual grupo recebeu a oferta e em que data a inscrição terminou. Se outras áreas entrarem no programa no semestre seguinte, será possível separar o efeito da expansão da mudança de interesse entre os primeiros convidados."
+        ]
+      },
+      {
+        "id": "chamada",
+        "title": "Sessenta alunos, quantas presenças?",
+        "paragraphs": [
+          "Em agosto, primeiro mês completo do curso, a escola registrou 180 presenças. O relatório informa também que 60 alunos diferentes assistiram a pelo menos uma aula. Assim, **60% dos matriculados** participaram naquele mês, ainda que alguns tenham ido uma vez e outros tenham acompanhado todas as aulas.",
+          "Para entender se a turma ganhou ritmo, a coordenadora pede uma segunda contagem. Dos 60 participantes, 45 assistiram a pelo menos três dos quatro encontros previstos. O critério de três aulas foi uma escolha da equipe para acompanhar a frequência naquele curso.",
+          "Ao contratar outra escola, confira o que ela chama de aluno ativo. Uma visita à plataforma para baixar a apostila poderia entrar nesse total e mudar toda a comparação."
+        ]
+      },
+      {
+        "id": "custo-por-aluno",
+        "title": "A mesma mensalidade rende duas contas",
+        "paragraphs": [
+          "No exemplo, a fábrica paga R$ 3 mil por mês pelas turmas. São R$ 30 por matriculado e R$ 50 por participante de agosto. A primeira conta distribui a despesa por quem reservou vaga. A segunda mostra quanto a empresa gastou por aluno que assistiu a alguma aula.",
+          "A diferença chama a atenção para os 40 matriculados que faltaram o mês inteiro. A coordenação consulta as dúvidas enviadas à escola. Há pedidos de ajuda com o acesso e perguntas sobre aulas depois das 18h. Ainda falta saber se esses motivos explicam as ausências.",
+          "Uma enquete curta pode esclarecer a decisão. Divulgue-a entre os matriculados, com espaço para uma resposta livre, e registre quantos responderam antes de apresentar a conclusão."
+        ]
+      },
+      {
+        "id": "teste-noturno",
+        "title": "Quando vale testar o horário das 19h",
+        "paragraphs": [
+          "Se as respostas apontarem conflito com o expediente, negocie uma turma experimental à noite e confirme as inscrições antes de reservar a sala. Se a barreira for o acesso, ofereça ajuda para entrar na aula atual e acompanhe a frequência seguinte.",
+          "Na experiência noturna, peça à escola uma contagem agregada de quantos alunos estrearam no curso e quantos apenas trocaram de horário. Uma sala cheia às 19h pode coincidir com uma sala vazia às 16h. Leve os dois horários à próxima reunião de orçamento."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Pergunta para a enquete de agosto",
+      "body": [
+        "Se você deixou de assistir a alguma aula de inglês em agosto, o que pesou mais na sua decisão? Pode contar, por exemplo, se o horário coincidiu com o trabalho ou se houve dificuldade para acessar a sala.",
+        "Estamos avaliando um encontro às 19h no mesmo dia da semana. Com esse horário, você conseguiria começar a frequentar o curso, mudaria de turma ou continuaria com a mesma dificuldade?"
+      ]
+    },
+    "related": [
+      "beneficios-e-retencao",
+      "custo-invisivel-beneficios",
+      "orcamento-beneficios-2027-reajuste-crescimento-equipe"
+    ]
+  },
+  "onboarding-beneficios-colaboradores": {
+    "lead": "Na conversa de boas-vindas, a primeira pergunta sobre benefícios pode ser tão simples quanto saber onde jantar no fim do turno.",
+    "intro": "A apresentação termina às 15h30. Quem acaba de entrar na empresa já ouviu falar do plano odontológico, do clube de descontos e da bolsa de estudos. Na saída, um rapaz se aproxima da responsável pelo encontro e pergunta baixinho se precisa trazer comida de casa. ==O que ele precisava saber para hoje ficou para o fim dos slides.==",
+    "quote": "Um bom jeito de escolher o primeiro slide é perguntar o que o novo colega vai fazer assim que sair da sala.",
+    "sections": [
+      {
+        "id": "primeiro-intervalo",
+        "title": "Um jantar marcado para as 20h",
+        "paragraphs": [
+          "Nesta cena fictícia, o rapaz acaba de chegar ao turno da noite de um centro de distribuição. O refeitório serve jantar às 20h, mas recebe as reservas até as 16h. Ao fim da apresentação, restam trinta minutos para escolher a refeição.",
+          "A turma da manhã almoça no mesmo lugar, sem reserva. Foi para ela que o RH preparou a apresentação original. Quando o encontro passou a receber pessoas dos dois turnos, a foto do refeitório continuou fazendo sentido. A explicação sobre como usá-lo ficou pela metade.",
+          "Antes da próxima turma, peça a alguém do turno que descreva o primeiro intervalo de um colega novo. Acompanhe o trajeto da sala de treinamento até o refeitório. Vale descobrir se a pessoa precisa passar por um balcão, levar o crachá ou reservar lugar antes de sair para o trabalho."
+        ]
+      },
+      {
+        "id": "relogio-da-turma",
+        "title": "Que decisão vence primeiro?",
+        "paragraphs": [
+          "Numa folha em branco, escreva as decisões que os recém-chegados precisam tomar na primeira semana. Ao lado de cada uma, marque a última ocasião em que ainda dá tempo de agir. Use esses horários para organizar a conversa.",
+          "No centro de distribuição, a reserva do jantar abre o encontro. Logo depois vem a inscrição no ônibus para a volta. A visita ao clube de descontos pode ficar para uma mensagem de sexta, quando ninguém estiver de olho no relógio.",
+          "Algumas escolhas exigem mais tempo para pensar. Se houver adesão opcional com custo ou prazo próximo, entregue a informação logo no início, indique onde estão as condições completas e reserve um momento individual para dúvidas antes do vencimento."
+        ]
+      },
+      {
+        "id": "demonstracao",
+        "title": "Mostre o caminho até a confirmação da reserva",
+        "paragraphs": [
+          "Com uma conta de demonstração, abra o portal no celular e escolha a unidade certa. Há duas opções com nomes parecidos. Mostre o endereço sob cada nome e avance até a tela que exibe **a data e a refeição reservadas**.",
+          "Deixe a turma praticar. Quem ainda estiver sem acesso precisa conhecer a alternativa que a unidade oferece. Na empresa do exemplo, a recepção também registra a escolha até as 16h. Diga onde fica o balcão e apresente a pessoa que vai atender.",
+          "Um bilhete curto, entregue na saída e disponível no canal de boas-vindas, ajuda a recuperar a orientação sem procurar o arquivo da apresentação inteira."
+        ]
+      },
+      {
+        "id": "segunda-conversa",
+        "title": "A dúvida que só aparece depois do expediente",
+        "paragraphs": [
+          "No dia seguinte, troque o habitual “Ficou alguma dúvida?” por uma pergunta sobre a noite anterior. “Em que momento você precisou pedir ajuda a um colega?” Abra espaço para que cada pessoa responda em particular, se preferir.",
+          "Talvez a reserva tenha funcionado e a dificuldade tenha sido encontrar a entrada do refeitório depois que o corredor principal fechou. Uma foto da porta certa no bilhete pode ser a melhor edição para a próxima turma. Combine com a liderança do turno quem vai tirar essa foto antes do próximo encontro."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Bilhete de boas-vindas para o turno da noite",
+      "body": [
+        "Hoje o jantar começa às 20h. Até as 16h, abra Refeitório no portal, escolha a unidade do galpão 2 e toque em Reservar jantar. Confira se a reserva mostra a data de hoje.",
+        "Se estiver sem acesso, fale com a equipe da recepção em frente à sala de treinamento antes das 16h. Para rever as orientações do turno, procure a página Minha primeira semana no portal."
+      ]
+    },
+    "related": [
+      "beneficios-admissao-colaborador-primeiro-dia",
+      "politica-de-beneficios-clara",
+      "reduzir-chamados-rh-beneficios"
+    ]
+  },
+  "troca-de-fornecedor-beneficios": {
+    "lead": "Na troca do fretado, um turno que atravessa a meia-noite põe à prova o acordo entre a empresa e as duas transportadoras.",
+    "intro": "Às 22h de domingo, uma equipe chega à fábrica no ônibus da empresa antiga. Às 6h de segunda, termina o turno. A nova prestadora assume o fretado naquela manhã. No cronograma, a mudança ocupa uma linha. Para quem está saindo da fábrica, a pergunta é outra. ==Quem vem buscar a gente no portão?==",
+    "quote": "A data divide os contratos à meia-noite. O turno atravessa os dois.",
+    "sections": [
+      {
+        "id": "ultima-viagem",
+        "title": "Onde termina a última viagem do contrato antigo",
+        "paragraphs": [
+          "Na fábrica fictícia deste exemplo, o RH preparou o calendário da troca por dia. Cada transportadora, porém, organizou a operação de um jeito. A antiga agrupou as viagens pela data de saída do ônibus. A nova tomou como referência o dia em que o funcionário começou a trabalhar.",
+          "Segundo a primeira leitura, a volta de segunda cabe à nova prestadora. Pela segunda, o turno ainda pertence à antiga. A viagem das 6h ficou de fora dos dois roteiros.",
+          "Antes de formalizar o encerramento, confira as condições de saída do contrato atual e as de início do próximo. Leve às duas empresas o horário de cada viagem no período de transição. Peça que confirmem por escrito quais trajetos vão atender e em que condições."
+        ]
+      },
+      {
+        "id": "enderecos",
+        "title": "O mesmo ponto tem dois nomes",
+        "paragraphs": [
+          "A prestadora nova ficará com a saída das 6h. Ao preparar a relação de passageiros, o RH encontra outra diferença. A parada que a fábrica chama de Estação aparece na proposta como Terminal. Há uma avenida entre os dois embarques.",
+          "Use o endereço e o sentido da viagem para conferir cada parada com a operação local. Peça à transportadora uma versão do itinerário com os pontos que ela efetivamente consegue atender. Se um ponto mudou, identifique quem precisa receber a nova orientação.",
+          "Combine como entregar à prestadora os dados necessários para a operação e quem vai confirmar o recebimento. Confira a quantidade de passageiros por rota, a capacidade prevista e as alterações de turno que ocorreram depois do primeiro envio."
+        ]
+      },
+      {
+        "id": "ensaio-da-rota",
+        "title": "Um ensaio antes do embarque das 6h",
+        "paragraphs": [
+          "Na sexta anterior à troca, percorra com a nova prestadora a rota que concentra as dúvidas. Teste a entrada do veículo no portão combinado e cronometre o trajeto. O movimento da segunda pode ser diferente, mas o ensaio já permite identificar um acesso fechado ou uma parada mal localizada.",
+          "Prepare também o caso de um ônibus que não se apresenta. A pessoa de plantão precisa saber **quem pode acionar o transporte de reserva** e como avisar os passageiros que aguardam. Confirme que o contato atende naquele horário.",
+          "Depois do ensaio, envie aos usuários da rota o ponto, o horário, a identificação do veículo e o canal de plantão. Guarde para a equipe de operação o acordo entre os fornecedores, como o do exemplo a seguir."
+        ]
+      },
+      {
+        "id": "depois-do-portao",
+        "title": "Quando encerrar o acompanhamento da troca",
+        "paragraphs": [
+          "Peça à liderança local uma confirmação do embarque e à prestadora o registro da viagem. No fim do primeiro dia, ouça também o pessoal que desembarcou na Estação. O ônibus pode ter saído da fábrica na hora e parado do lado errado da avenida.",
+          "Quando chegarem as duas faturas, localize a última viagem de domingo e a primeira de segunda. Compare cada uma com o acordo registrado antes da troca. Se os dois fornecedores cobrarem a mesma saída, o RH terá como mostrar quem a assumiu e quem de fato a realizou."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Confirmação da passagem de uma rota entre prestadoras",
+      "body": [
+        "Na rota Estação, a prestadora atual fará a última chegada à fábrica no domingo, às 22h. A nova prestadora fará a primeira saída na segunda, às 6h, pelo portão 2, inclusive para a equipe que entrou no domingo.",
+        "Solicitamos a confirmação de cada trecho e do contato de plantão até quinta-feira. A coordenação de transportes vai conferir o roteiro na sexta e registrar a alternativa de atendimento se o veículo não se apresentar."
+      ]
+    },
+    "related": [
+      "checklist-renovacao-beneficios",
+      "comunicacao-beneficios-mudanca",
+      "auditoria-beneficios-corporativos"
+    ]
+  },
+  "beneficios-para-empresas-em-crescimento": {
+    "lead": "A primeira filial expõe uma fragilidade que a matriz mal percebia enquanto todos os pedidos cabiam numa manhã.",
+    "intro": "Na sexta que antecede a inauguração da loja, a gerente envia 18 cadastros de benefícios à matriz. A analista tem duas horas até o fechamento e leva, em média, 12 minutos para conferir cada ficha. A equipe apostou que daria tempo. ==Mesmo sem interrupções, faltam 96 minutos para dar conta dos pedidos.==",
+    "quote": "Para dimensionar o trabalho do RH, a semana da inauguração ensina mais que a média do trimestre.",
+    "sections": [
+      {
+        "id": "fila-da-sexta",
+        "title": "Por que as duas horas deixaram de bastar",
+        "paragraphs": [
+          "Na rede de lojas deste exemplo fictício, a matriz costumava receber quatro fichas na sexta de manhã. Em 48 minutos, a analista conferia os campos, registrava as escolhas e ainda tinha tempo de ligar para quem tivesse esquecido alguma informação.",
+          "Com 18 fichas, a mesma rotina consome 216 minutos, ou três horas e 36 minutos, sem contar as correções. Ainda que a analista consiga dedicar as duas horas inteiras à nova loja, oito cadastros ficarão para depois se o ritmo se mantiver.",
+          "Para estimar a carga da próxima abertura, acompanhe uma rodada real. Meça separadamente o tempo de trabalho em cada cadastro e o intervalo em que a ficha espera uma resposta da filial. Uma dúvida de dois minutos pode ficar uma tarde na caixa de entrada."
+        ]
+      },
+      {
+        "id": "decisao-da-loja",
+        "title": "O que a gerente consegue resolver na própria loja",
+        "paragraphs": [
+          "Na matriz, a analista reconhece os apelidos dos departamentos e sabe que o pessoal do estoque entra pelo anexo. Na nova unidade, recebe uma ficha com a palavra “apoio” e precisa descobrir em qual equipe aquela pessoa trabalha.",
+          "Se a unidade interfere nas opções disponíveis, vale pedir à liderança local que confirme a lotação antes do envio. Ofereça uma relação de unidades e equipes com os mesmos nomes usados no cadastro central. O RH pode então aplicar os critérios de cada benefício e investigar as exceções.",
+          "Teste a divisão com uma transferência entre lojas. Quem informa a data da mudança? Quem confere se o benefício continua disponível no novo endereço? Se ambas as equipes esperam que a outra responda, a ficha ainda vai parar na sexta à tarde."
+        ]
+      },
+      {
+        "id": "lotes-menores",
+        "title": "Dois envios de nove cabem na agenda?",
+        "paragraphs": [
+          "Se metade dos cadastros estiver pronta na quarta, a rede pode reservar duas horas nesse dia e outras duas na sexta. A 12 minutos por ficha, cada grupo de nove exige 108 minutos. **Sobram 12 minutos por rodada** para resolver imprevistos.",
+          "Essa distribuição só funciona se as informações chegarem aos poucos e se a matriz tiver mesmo as quatro horas disponíveis. Se a loja fechar todas as contratações na sexta, a alternativa pode ser treinar uma segunda pessoa para conferir parte das fichas.",
+          "Na semana da abertura, combine uma hora para a gerente consultar o andamento. Ela também precisa saber como responder a quem está no salão de vendas esperando uma confirmação."
+        ]
+      },
+      {
+        "id": "rotina-da-filial",
+        "title": "O que manter depois da inauguração",
+        "paragraphs": [
+          "No primeiro mês de rotina, verifique quantos cadastros chegaram juntos, quantos voltaram à loja e quanto tempo o funcionário esperou até receber uma resposta. Separe os pedidos ligados à inauguração dos que vão continuar acontecendo, como as transferências.",
+          "Se a demanda voltar a quatro fichas, talvez faça sentido guardar o segundo horário para a próxima abertura. Se o cadastro da mesma informação em dois sistemas consumir uma parte importante de toda sexta, cronometre essa etapa em particular. É uma boa medida para avaliar uma proposta de integração antes de abrir a terceira loja."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Acordo de trabalho para a semana de abertura",
+      "body": [
+        "A gerência da filial confirma loja, equipe e data de início nas fichas prontas até quarta de manhã. A matriz reserva duas horas na tarde de quarta para o primeiro grupo e duas na manhã de sexta para o restante.",
+        "Na quinta, às 15h, a gerência informa quantas fichas ainda estão em preparação. Se passarem de nove, a coordenação do RH confirma no mesmo dia quem vai apoiar a conferência de sexta."
+      ]
+    },
+    "related": [
+      "orcamento-beneficios-2027-reajuste-crescimento-equipe",
+      "custo-invisivel-beneficios",
+      "beneficios-admissao-colaborador-primeiro-dia"
+    ]
+  },
+  "comunicacao-beneficios-mudanca": {
+    "lead": "Ao anunciar a redução de um benefício, conte primeiro o que acontece com quem já fez planos pelas condições antigas.",
+    "intro": "Clara já reservou oito dias de agosto num escritório compartilhado perto de casa. Em julho, lê no canal da empresa que o limite passará a seis dias por mês. Abre a agenda e tenta adivinhar ==quais duas reservas terá de cancelar==.",
+    "quote": "Quem já organizou o mês precisa saber o que fazer com a própria agenda.",
+    "sections": [
+      {
+        "id": "oito-reservas",
+        "title": "A pergunta que o título do aviso deixou aberta",
+        "paragraphs": [
+          "Nesta história fictícia, a empresa decidiu reduzir a quantidade de diárias de escritório compartilhado que custeia para a equipe remota. A nova política começa em agosto. As reservas de agosto confirmadas até 15 de julho serão mantidas, inclusive as que passam de seis.",
+          "Clara recebeu as oito confirmações no dia 12. Pode fechar a agenda e seguir com os planos. Um colega que reservou quatro dias na mesma data ainda pode escolher outros dois. Para um terceiro, que ainda não fez reservas, aparecem seis diárias.",
+          "Antes de redigir o aviso, peça a quem aprovou a mudança que responda pelos três casos. Se ainda houver dúvida sobre como a plataforma vai contar as reservas, é hora de falar com quem administra o sistema."
+        ]
+      },
+      {
+        "id": "titulo-direto",
+        "title": "De oito para seis, já no assunto do e-mail",
+        "paragraphs": [
+          "Uma mensagem intitulada “Novidades no trabalho remoto” convida a uma leitura otimista. Para quem vai perder dois dias de uso, a escolha das palavras pode soar como uma tentativa de esconder o corte.",
+          "Prefira colocar **o limite atual, o novo limite e o mês de início** no assunto. Explique em seguida o motivo que a empresa consegue sustentar. No exemplo, a direção reduziu o orçamento do programa para o segundo semestre. Uma frase direta dá contexto à decisão.",
+          "Se os espaços disponíveis e o procedimento de reserva continuarem iguais, diga isso também. Quem escolheu o escritório pela proximidade de casa tem outra preocupação além do número de diárias."
+        ]
+      },
+      {
+        "id": "antes-do-envio",
+        "title": "E se Clara precisar trocar a terça pela quarta?",
+        "paragraphs": [
+          "Essa pergunta merece uma resposta antes do anúncio. A empresa do exemplo combinou com o fornecedor que as diárias acima de seis só estão preservadas nas datas já confirmadas. Ao cancelar uma delas, Clara poderia ficar sem conseguir reservar outro dia.",
+          "Abra o aplicativo com um cadastro de teste que reproduza o caso e verifique o aviso exibido antes do cancelamento. A orientação mais urgente pode ser **consultar o RH antes de mexer na agenda**. Coloque-a perto da explicação sobre reservas mantidas.",
+          "Entregue às lideranças a mesma mensagem que os usuários vão receber. Combine como encaminhar uma situação individual sem pedir que alguém exponha a própria rotina numa reunião de equipe."
+        ]
+      },
+      {
+        "id": "perguntas-recebidas",
+        "title": "O que fazer se a tela mostrar outra regra",
+        "paragraphs": [
+          "Na manhã seguinte ao anúncio, imagine que uma pessoa com quatro reservas confirmadas só consiga marcar mais uma diária. Peça que a equipe de benefícios confira a contagem em particular. Pode haver uma quinta reserva ainda ativa ou uma diferença entre a política aprovada e o limite configurado.",
+          "Se a divergência atingir outras pessoas, atualize o comunicado original, informe a hora da revisão e divulgue o link no mesmo canal. Diga como agir enquanto a equipe corrige o problema e quando haverá outra atualização.",
+          "Antes do primeiro dia de agosto, volte à pergunta de Clara. Se ela conseguir decidir o que fazer com as oito reservas sem arriscar uma delas no aplicativo, o aviso cumpriu sua função."
+        ]
+      }
+    ],
+    "tool": {
+      "title": "Mensagem para quem usa o escritório compartilhado",
+      "body": [
+        "A partir de agosto, o limite do escritório compartilhado passa de oito para seis diárias por mês. A mudança acompanha a redução do orçamento do programa neste semestre. Os espaços e o aplicativo de reservas continuam os mesmos.",
+        "Vamos manter as reservas de agosto confirmadas até 15 de julho, mesmo acima de seis dias. Se você já tem quatro, pode reservar mais dois. Se tem sete ou oito, fale com o RH pelo canal Espaços de trabalho antes de cancelar. A diária extra vale para a data confirmada e pode ficar indisponível em outra data."
+      ]
+    },
+    "related": [
+      "politica-de-beneficios-clara",
+      "reduzir-chamados-rh-beneficios",
+      "troca-de-fornecedor-beneficios"
+    ]
+  }
+}

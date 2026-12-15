@@ -209,7 +209,10 @@ export const articleGuides: ArticleGuide[] = [
   chamados,
 ];
 
-export const guideBySlug = (slug: string) => {
-  const guide = articleGuides.find(entry => entry.slug === slug);
-  return guide && guide.updatedAt < "2026-12-14" ? { ...guide, updatedAt: "2026-12-14" } : guide;
-};
+// All articles adopted the new magazine presentation on December 15.
+export const editorialRevision = "2026-12-15";
+export const guideBySlug = (slug: string) => articleGuides.find(entry => entry.slug === slug);
+export function modifiedOn(slug: string) {
+  const updated = guideBySlug(slug)?.updatedAt;
+  return updated && updated > editorialRevision ? updated : editorialRevision;
+}

@@ -1,0 +1,242 @@
+{
+  "pagamento-folha-grupo-empresarial-lotes-por-cnpj": {
+    "lead": "Depois de uma correção na folha, qual arquivo a tesouraria deve liberar?",
+    "intro": "Imagine que a empresa A refez a folha e a empresa B manteve a versão original. Há três arquivos na pasta compartilhada para duas empresas. Antes de entrar no banco, o aprovador consegue apontar ==qual versão vale para cada CNPJ==?",
+    "quote": "Quem aprova o lote precisa conseguir voltar à folha que deu origem a ele.",
+    "marks": [
+      "uma referência única da versão do arquivo",
+      "qual arquivo substituiu o lote original"
+    ],
+    "tool": {
+      "title": "Aviso de substituição de lote à tesouraria",
+      "body": [
+        "Na folha de [competência] da empresa [CNPJ], o lote [referência nova] substitui [referência anterior]. O resumo aprovado em [data] está em [local restrito].",
+        "Antes de liberar a nova versão, confirme o estado do lote anterior. Se houver dúvida sobre o processamento, suspenda o novo envio e consulte [contato da instituição]."
+      ]
+    }
+  },
+  "retorno-bancario-folha-pagamento-conferencia": {
+    "lead": "Uma pendência e uma rejeição podem exigir respostas bem diferentes do RH.",
+    "intro": "Faltam dez minutos para a troca de turno e uma pessoa ainda espera notícias do salário. Quem assume o atendimento precisa saber ==o que o banco já confirmou== e a que horas o Financeiro volta a consultar o lote.",
+    "quote": "Se o banco ainda processa um crédito, um novo envio pode duplicar o pagamento.",
+    "marks": [
+      "os estados e os valores de cada registro",
+      "compartilhe o que foi confirmado e combine uma atualização"
+    ],
+    "tool": {
+      "title": "Resposta individual enquanto o crédito está em análise",
+      "body": [
+        "Conferimos a folha de [mês] e ainda aguardamos a confirmação do seu crédito. O Financeiro vai consultar o banco novamente às [horário].",
+        "Vou atualizar você por [canal privado] até [dia e hora], mesmo que a análise continue em aberto. Se precisar falar comigo antes disso, use a referência [protocolo]."
+      ]
+    }
+  },
+  "beneficios-admissao-colaborador-primeiro-dia": {
+    "lead": "Entre a assinatura do contrato e a liberação do benefício, uma pendência pode passar de mesa em mesa.",
+    "intro": "Na véspera da admissão, o cadastro aparece como enviado. O cartão, porém, ainda está em análise. Antes de dar a tarefa por encerrada, o RH precisa saber ==quem vai confirmar a ativação== e como a pessoa será avisada.",
+    "quote": "Para quem começa hoje, uma previsão com nome e contato vale mais que uma lista de vantagens.",
+    "marks": [
+      "um marco que comprove sua disponibilidade",
+      "confirme se conseguiu acessar as orientações"
+    ],
+    "tool": {
+      "title": "Boas-vindas com uma ativação pendente",
+      "body": [
+        "Que bom ter você na equipe! Já dá para usar [benefício ativo]. Para começar, acesse [canal] e escolha [opção]. Se tiver dificuldade, fale com [equipe] por [contato].",
+        "Quanto a [benefício pendente], estamos aguardando [etapa]. Até [dia e hora], [responsável] vai avisar você sobre o andamento. Acompanhe por [canal]."
+      ]
+    }
+  },
+  "checklist-renovacao-beneficios": {
+    "lead": "Um chamado antigo pode render a pergunta mais útil da reunião de renovação.",
+    "intro": "Volte à última fatura que precisou de correção. Quantas mensagens o RH trocou até receber a versão certa? Leve essa sequência para a conversa com o fornecedor e peça que ele mostre ==o que mudaria no próximo fechamento==.",
+    "quote": "Que compromisso o fornecedor aceita colocar por escrito para o próximo fechamento?",
+    "marks": [
+      "transforme cada problema em uma condição verificável",
+      "cadastros repetidos, divergências de fatura e chamados sem retorno"
+    ],
+    "tool": {
+      "title": "Pedido de esclarecimento sobre correções de fatura",
+      "body": [
+        "Na última revisão de [benefício], levamos [tempo] para receber a fatura corrigida após apontar [divergência]. Como esse caso seria tratado nas condições propostas para a renovação?",
+        "Por favor, indiquem por escrito quem recebe a contestação, como acompanhamos a resposta e onde a proposta registra o prazo para a correção, se houver."
+      ]
+    }
+  },
+  "governanca-beneficios-cfo-rh": {
+    "lead": "Quanto vale eliminar a segunda digitação de cada admissão?",
+    "intro": "A nova plataforma promete importar os cadastros direto da folha. Antes de levar a proposta ao CFO, o RH pode medir ==quantas horas gasta digitando os mesmos dados== e quantas correções precisa fazer no mês.",
+    "quote": "Se a integração é o motivo da compra, vale acompanhar de perto a primeira turma de admitidos.",
+    "marks": [
+      "Use registros disponíveis e deixe claras as estimativas",
+      "escolha uma data para verificar o que mudou na rotina"
+    ],
+    "tool": {
+      "title": "Trecho de ata para a reunião com a diretoria",
+      "body": [
+        "RH e Financeiro recomendam [decisão] para integrar os cadastros de [benefício] à folha. No último mês, foram [quantidade] admissões e [horas medidas ou estimadas] de trabalho para repetir o cadastro.",
+        "A decisão cabe a [responsável]. Se houver aprovação, em [data] vamos comparar o tempo por admissão e a frequência de correções antes e depois da integração."
+      ]
+    }
+  },
+  "orcamento-beneficios-2027-reajuste-crescimento-equipe": {
+    "lead": "O mês de abertura de uma filial muda a conta dos benefícios de 2027.",
+    "intro": "Faça duas cópias da projeção. Em uma, a nova equipe entra em março. Na outra, em agosto. Mantenha o mesmo preço por pessoa e observe ==em quais meses a despesa muda==. A diferença ajuda a explicar à diretoria o custo de antecipar as admissões.",
+    "quote": "Antes de discutir o percentual do ano, marque o mês em que a nova despesa começa.",
+    "marks": [
+      "separe despesas extraordinárias da rotina",
+      "uma contratação gradual não equivale a incluir todo o novo quadro em janeiro"
+    ],
+    "tool": {
+      "title": "Nota para a planilha de orçamento de 2027",
+      "body": [
+        "Na previsão de [benefício], considerei a entrada de [quantidade] pessoas em [mês] na unidade [nome]. Usei o valor por pessoa de [valor], conforme [fonte e data].",
+        "Se a entrada passar para [outro mês], a projeção anual muda de [total inicial] para [total revisto], mantendo as demais premissas. Vou revisar o cenário quando [área] confirmar o cronograma."
+      ]
+    }
+  },
+  "calendario-beneficios-2027-creditos-conferencias-renovacoes": {
+    "lead": "Um feriado perto da carga do cartão põe à prova o calendário do RH.",
+    "intro": "Em uma semana curta, a pessoa que libera o pedido pode estar de folga justamente na véspera do envio. Procure na agenda de 2027 ==quem assume a aprovação nessa ausência== e confira se o substituto terá acesso a tempo.",
+    "quote": "Um calendário útil mostra até quando ainda dá tempo de corrigir o pedido.",
+    "marks": [
+      "quem recebe o retorno do fornecedor",
+      "Compare o que estava previsto com o que realmente precisou acontecer"
+    ],
+    "tool": {
+      "title": "Convite de agenda para conferir a carga do mês",
+      "body": [
+        "Vamos conferir a carga de [benefício] em [data e hora]. O prazo de envio informado por [fonte] é [data e hora]. Se aparecer uma divergência, [responsável ou substituto] coordena a correção.",
+        "Após o envio, [equipe] confere o retorno em [canal] e registra a confirmação em [local]. A próxima consulta está prevista para [dia e hora]."
+      ]
+    }
+  },
+  "recadastramento-pat-novembro-2026-rh-contabilidade": {
+    "lead": "Para rever o recadastramento do PAT de novembro de 2026, comece pelo comprovante.",
+    "intro": "Ao assumir a rotina de benefícios, você encontra uma pasta chamada PAT e vários recibos. Como saber ==a qual empresa do grupo pertence cada registro==? Reconstrua com a contabilidade o que foi conferido em novembro.",
+    "quote": "Onde a próxima pessoa que assumir essa tarefa vai encontrar o comprovante?",
+    "marks": [
+      "identifique os cadastros aplicáveis",
+      "Guarde a comprovação que o sistema disponibilizar e a data da conferência"
+    ],
+    "tool": {
+      "title": "Mensagem à contabilidade sobre a revisão de novembro",
+      "body": [
+        "Estamos revisando os registros do PAT de novembro de 2026. Para [empresa ou CNPJ], qual foi a última situação conferida no ambiente oficial e em que data? Indiquem, por favor, onde a equipe autorizada pode consultar a comprovação disponível.",
+        "Se ainda houver uma dúvida, registrem o ponto a esclarecer, quem vai consultar o canal oficial e quando podemos retomar a conferência."
+      ]
+    }
+  },
+  "beneficios-corporativos-por-onde-comecar": {
+    "lead": "Poucas adesões ao cartão podem ter uma explicação no horário da pausa.",
+    "intro": "No turno da manhã, o pessoal almoça perto da fábrica. À noite, os mesmos restaurantes já fecharam. Nessa situação, uma boa pergunta para quem dispensou o vale seria “==Onde dá para usar o cartão durante o intervalo?==”",
+    "quote": "O que muda de um turno para outro quando o benefício é o mesmo?",
+    "marks": [
+      "tempo que o RH gasta para resolver exceções",
+      "nos locais e horários em que trabalham"
+    ],
+    "tool": {
+      "title": "Consulta à equipe de cada turno",
+      "body": [
+        "Estamos revendo o vale-refeição. Pensando na sua última semana de trabalho, como foi encontrar um lugar que aceitasse o cartão no horário da sua pausa?",
+        "Se você optou por ficar de fora, o que pesou na escolha? Responda por [canal] até [data]. Evite incluir informações pessoais, saldo ou dados do cartão."
+      ]
+    }
+  },
+  "folha-pagamento-trocar-instituicao-ou-renegociar": {
+    "lead": "O caminho até um comprovante antigo diz muito sobre o trabalho que o banco deixa para o RH.",
+    "intro": "É sexta-feira de pagamento. Durante uma ligação, alguém pede uma segunda via de um comprovante antigo. Na negociação da folha, peça a cada banco que demonstre ==como localizar o documento== e observe quantas etapas a consulta exige.",
+    "quote": "Se a consulta é difícil hoje, o que o banco atual pode mudar na renovação?",
+    "marks": [
+      "o volume da operação e os problemas documentados",
+      "preparação de cadastros, testes, treinamento"
+    ],
+    "tool": {
+      "title": "Convite para uma demonstração do banco",
+      "body": [
+        "Na próxima reunião, gostaríamos de acompanhar uma consulta a um comprovante de um mês anterior, com dados fictícios. Mostrem o caminho a partir da tela inicial e indiquem qual perfil tem acesso.",
+        "Se o documento não aparecer, como a equipe abre e acompanha o pedido de suporte? Pedimos que indiquem também as condições de consulta ao histórico após o encerramento do contrato."
+      ]
+    }
+  },
+  "reajuste-plano-saude-empresarial": {
+    "lead": "Quanto do aumento na fatura do plano de saúde vem do reajuste?",
+    "intro": "De um lado da mesa, a proposta da operadora. Do outro, a lista de entradas e saídas do mês. Antes de apresentar o novo valor à diretoria, peça uma simulação que mantenha ==o mesmo grupo de beneficiários== nas duas contas.",
+    "quote": "Quanto custaria o mesmo plano para as mesmas pessoas depois do reajuste?",
+    "marks": [
+      "Conte beneficiários, incluindo dependentes",
+      "Compare competências equivalentes"
+    ],
+    "tool": {
+      "title": "Pedido de simulação à operadora",
+      "body": [
+        "Para avaliar a proposta de [data] do contrato [referência], pedimos uma simulação com a composição de beneficiários de [mês] e as condições atuais de cobertura. Qual seria a mensalidade total antes e depois da aplicação do percentual proposto?",
+        "Por favor, indiquem a data prevista para a mudança e apresentem à parte os demais fatores que alterariam a fatura. Para esta comparação, bastam os valores agregados."
+      ]
+    }
+  },
+  "mudanca-instituicao-folha-transicao-primeiro-pagamento": {
+    "lead": "Um ensaio antes da troca de banco ajuda a descobrir quem ficaria sem suporte.",
+    "intro": "Durante os testes, entregue as instruções a um colega que sai do trabalho depois do expediente do RH. Peça que ele localize ==onde buscar ajuda se o acesso falhar==. O canal indicado estará aberto nesse horário?",
+    "quote": "O horário do suporte faz parte do plano para o primeiro pagamento.",
+    "marks": [
+      "pessoas que precisam de ajuda para acessar a nova estrutura",
+      "Disponibilize apoio também para quem tem pouca familiaridade digital"
+    ],
+    "tool": {
+      "title": "Aviso à equipe sobre o primeiro pagamento",
+      "body": [
+        "O primeiro pagamento pela nova instituição, [nome], está previsto para [data]. Antes disso, consulte [canal oficial] e siga as orientações sobre [etapa necessária] até [data].",
+        "Se tiver dificuldade de acesso, fale com [equipe] pelo [canal] das [início] às [fim]. Para atendimento fora desse horário, use [alternativa confirmada]. Nunca envie senhas ou códigos de acesso."
+      ]
+    }
+  },
+  "coparticipacao-plano-saude": {
+    "lead": "Duas propostas podem trocar de posição quando a família começa a usar o plano.",
+    "intro": "Em uma simulação, considere um titular e um dependente. Em um mês, nenhum dos dois usa o plano. Em outro, ambos passam por consultas. Mantidas as mesmas propostas, ==quanto sai do bolso da família== em cada mês?",
+    "quote": "A família precisa conseguir refazer a conta que aparece no extrato.",
+    "marks": [
+      "Separe o orçamento da empresa do desembolso do colaborador",
+      "dados agregados ou exemplos fictícios"
+    ],
+    "tool": {
+      "title": "Ficha de simulação de coparticipação",
+      "body": [
+        "Proposta [nome], tabela de [data]. Neste exemplo fictício, a família paga [valor] de mensalidade. Para [quantidade e tipo de atendimentos], a regra [referência da tabela] resulta em [valor] de coparticipação.",
+        "Neste cenário, a família arca com [total] no período. A cobrança pelo uso pode aparecer em [mês ou intervalo informado pela operadora]. Na próxima simulação, mantenha os mesmos atendimentos e troque apenas a proposta."
+      ]
+    }
+  },
+  "dependentes-plano-empresarial-inclusao-elegibilidade": {
+    "lead": "Uma família que enviou os documentos quer saber quando poderá usar o plano.",
+    "intro": "“Já posso marcar a consulta pelo convênio?” Na tela do RH há um protocolo, mas falta saber ==se a operadora confirmou a inclusão== e quais condições valem para o atendimento. Mesmo com a análise em curso, a família precisa de uma resposta.",
+    "quote": "Enquanto a inclusão está em análise, a data que o RH pode combinar é a do próximo contato.",
+    "marks": [
+      "quais comprovações são necessárias",
+      "Compare a base confirmada pela operadora com a fatura"
+    ],
+    "tool": {
+      "title": "Retorno à família durante a análise de inclusão",
+      "body": [
+        "Recebemos o pedido de inclusão em [data], sob o protocolo [referência]. Ainda aguardamos a confirmação da operadora sobre a entrada no plano e a data de início da cobertura.",
+        "Até [dia e hora], [equipe] vai atualizar você por [canal privado]. Se precisar conferir o andamento ou informar alguma mudança antes disso, use [canal de acompanhamento]."
+      ]
+    }
+  },
+  "plano-odontologico-empresarial-pacote-beneficios": {
+    "lead": "O consultório fica a duas quadras da empresa, mas recebe pacientes depois do turno?",
+    "intro": "Trace o caminho entre a saída do turno e o consultório mais próximo. Agora ligue para a recepção. Antes de contar aquela clínica como opção, confirme ==qual produto ela aceita== e em que horários costuma receber novos pacientes.",
+    "quote": "Para o RH, testar a rede começa por perguntar à recepção o nome exato do plano aceito.",
+    "marks": [
+      "deslocamentos incompatíveis com a rotina",
+      "apresente os custos antes da escolha do colaborador"
+    ],
+    "tool": {
+      "title": "Roteiro de ligação para conferir a rede odontológica",
+      "body": [
+        "Olá, sou da equipe de RH de [empresa]. Estamos avaliando o plano [nome exato do produto], da [operadora]. A unidade de [bairro] atende novos pacientes por esse plano para [especialidade]?",
+        "Quais são os horários habituais de atendimento e como a pessoa faz o primeiro agendamento? Estamos apenas conferindo as opções de acesso, sem reservar uma consulta."
+      ]
+    }
+  }
+}
